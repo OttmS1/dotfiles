@@ -1,0 +1,26 @@
+let g:netrw_dirhistmax  =10
+<<<<<<< HEAD
+let g:netrw_dirhistcnt =3
+let g:netrw_dirhist_3='/home/nolan/.oh-my-zsh/themes'
+let g:netrw_dirhist_2='/home/nolan/.oh-my-zsh'
+let g:netrw_dirhist_1='/home/nolan/dotfiles/scripts'
+let g:netrw_dirhist_0='/home/nolan/dotfiles'
+let g:netrw_dirhist_9='/home/nolan/.config/i3'
+let g:netrw_dirhist_8='/home/nolan/.config'
+let g:netrw_dirhist_7='/home/nolan/.config/i3'
+let g:netrw_dirhist_6='/home/nolan/.config'
+let g:netrw_dirhist_5='/home/nolan/.config/i3status'
+let g:netrw_dirhist_4='/home/nolan/.config'
+=======
+let g:netrw_dirhistcnt =9
+let g:netrw_dirhist_9='/home/nolan/gitclones/Iarc2025App/lib'
+let g:netrw_dirhist_8='/etc/iwd'
+let g:netrw_dirhist_7='/etc'
+let g:netrw_dirhist_6='/'
+let g:netrw_dirhist_5='/var'
+let g:netrw_dirhist_4='/var/lib'
+let g:netrw_dirhist_3='/var/lib/iwd'
+let g:netrw_dirhist_2='/home/nolan/.config/i3'
+let g:netrw_dirhist_1='/home/nolan/.config'
+let g:netrw_dirhist_0='/home/nolan/.config/i3'
+>>>>>>> 313caa6d4e173ed42bd7a594af7bc751656c6002

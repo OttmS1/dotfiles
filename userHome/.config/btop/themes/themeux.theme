@@ -1,0 +1,89 @@
+# Main background, empty for terminal default
+theme[main_bg]="{{BTOP_BG}}"
+
+# Main text color
+theme[main_fg]="{{BTOP_FG}}"
+
+# Title color for boxes
+theme[title]="{{BTOP_FG}}"
+
+# Highlight color for keyboard shortcuts
+theme[hi_fg]="{{BTOP_HIGHLIGHT}}"
+
+# Background color of selected item in processes box
+theme[selected_bg]="{{BTOP_SELECTED_BG}}"
+
+# Foreground color of selected item in processes box
+theme[selected_fg]="{{BTOP_FG}}"
+
+# Color of inactive/disabled text
+theme[inactive_fg]="{{BTOP_INACTIVE}}"
+
+# Color of text appearing on top of graphs
+theme[graph_text]="{{BTOP_FG}}"
+
+# Background color of the percentage meters
+theme[meter_bg]="{{BTOP_INACTIVE}}"
+
+# Misc colors for processes box
+theme[proc_misc]="{{BTOP_PURPLE}}"
+
+# Cpu box outline color
+theme[cpu_box]="{{BTOP_CPU_BOX}}"
+
+# Memory/disks box outline color
+theme[mem_box]="{{BTOP_MEM_BOX}}"
+
+# Net up/down box outline color
+theme[net_box]="{{BTOP_NET_BOX}}"
+
+# Processes box outline color
+theme[proc_box]="{{BTOP_PROC_BOX}}"
+
+# Box divider line and small boxes line color
+theme[div_line]="{{BTOP_INACTIVE}}"
+
+# Temperature graph colors
+theme[temp_start]="{{BTOP_GREEN}}"
+theme[temp_mid]="{{BTOP_PURPLE}}"
+theme[temp_end]="{{BTOP_RED}}"
+
+# CPU graph colors
+theme[cpu_start]="{{BTOP_PURPLE}}"
+theme[cpu_mid]="{{BTOP_CYAN}}"
+theme[cpu_end]="{{BTOP_GREEN}}"
+
+# Mem/Disk free meter
+theme[free_start]="{{BTOP_CYAN}}"
+theme[free_mid]="{{BTOP_PURPLE}}"
+theme[free_end]="{{BTOP_HIGHLIGHT}}"
+
+# Mem/Disk cached meter
+theme[cached_start]="{{BTOP_CYAN}}"
+theme[cached_mid]="{{BTOP_CYAN}}"
+theme[cached_end]="{{BTOP_CYAN}}"
+
+# Mem/Disk available meter
+theme[available_start]="{{BTOP_GREEN}}"
+theme[available_mid]="{{BTOP_GREEN}}"
+theme[available_end]="{{BTOP_GREEN}}"
+
+# Mem/Disk used meter
+theme[used_start]="{{BTOP_RED}}"
+theme[used_mid]="{{BTOP_RED}}"
+theme[used_end]="{{BTOP_RED}}"
+
+# Download graph colors
+theme[download_start]="{{BTOP_PURPLE}}"
+theme[download_mid]="{{BTOP_CYAN}}"
+theme[download_end]="{{BTOP_GREEN}}"
+
+# Upload graph colors
+theme[upload_start]="{{BTOP_RED}}"
+theme[upload_mid]="{{BTOP_PURPLE}}"
+theme[upload_end]="{{BTOP_HIGHLIGHT}}"
+
+# Process box color gradient for threads, mem and cpu usage
+theme[process_start]="{{BTOP_GREEN}}"
+theme[process_mid]="{{BTOP_CYAN}}"
+theme[process_end]="{{BTOP_PURPLE}}"

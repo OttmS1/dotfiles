@@ -1,0 +1,38 @@
+user: {{LSD_USER}}
+group: {{LSD_GROUP}}
+permission:
+  read: {{LSD_PERM_READ}}
+  write: {{LSD_PERM_WRITE}}
+  exec: {{LSD_PERM_EXEC}}
+  exec-sticky: {{LSD_PERM_EXEC_STICKY}}
+  no-access: {{LSD_INACTIVE}}
+  octal: {{LSD_OCTAL}}
+  acl: {{LSD_PERM_ACL}}
+  context: {{LSD_PERM_CONTEXT}}
+date:
+  hour-old: {{LSD_DATE_RECENT}}
+  day-old: {{LSD_DATE_DAY}}
+  older: {{LSD_DATE_OLD}}
+size:
+  none: {{LSD_INACTIVE}}
+  small: {{LSD_SIZE_SMALL}}
+  medium: {{LSD_SIZE_MEDIUM}}
+  large: {{LSD_SIZE_LARGE}}
+inode:
+  valid: {{LSD_ACCENT}}
+  invalid: {{LSD_INACTIVE}}
+links:
+  valid: {{LSD_ACCENT}}
+  invalid: {{LSD_INACTIVE}}
+tree-edge: {{LSD_INACTIVE}}
+git-status:
+  default: {{LSD_INACTIVE}}
+  unmodified: {{LSD_INACTIVE}}
+  ignored: {{LSD_INACTIVE}}
+  new-in-index: {{LSD_GIT_NEW}}
+  new-in-workdir: {{LSD_GIT_NEW}}
+  typechange: {{LSD_GIT_MODIFIED}}
+  deleted: {{LSD_GIT_DELETED}}
+  renamed: {{LSD_GIT_NEW}}
+  modified: {{LSD_GIT_MODIFIED}}
+  conflicted: {{LSD_GIT_DELETED}}

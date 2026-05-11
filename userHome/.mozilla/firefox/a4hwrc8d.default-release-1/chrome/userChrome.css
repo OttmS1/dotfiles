@@ -1,0 +1,47 @@
+/* userChrome.css */
+/* requires toolkit.legacyUserProfileCustomizations.stylesheets = true in about:config */
+
+:root {
+    --toolbar-bgcolor: {{FIREFOX_BG}} !important;
+    --toolbar-color: {{FIREFOX_FG}} !important;
+    --chrome-content-separator-color: {{FIREFOX_BORDER}} !important;
+    --tab-selected-bgcolor: {{FIREFOX_TAB_ACTIVE_BG}} !important;
+    --focus-outline-color: {{FIREFOX_ACCENT}} !important;
+    --lwt-tab-line-color: {{FIREFOX_ACCENT}} !important;
+    --arrowpanel-background: {{FIREFOX_URLBAR_BG}} !important;
+    --arrowpanel-color: {{FIREFOX_URLBAR_FG}} !important;
+    --arrowpanel-border-color: {{FIREFOX_BORDER}} !important;
+}
+
+#navigator-toolbox {
+    background-color: {{FIREFOX_BG}} !important;
+    color: {{FIREFOX_FG}} !important;
+    border-bottom: 1px solid {{FIREFOX_BORDER}} !important;
+}
+
+.tab-background:is([selected], [multiselected]) {
+    background-color: {{FIREFOX_TAB_ACTIVE_BG}} !important;
+}
+
+.tab-background:not([selected]):not([multiselected]) {
+    background-color: {{FIREFOX_TAB_INACTIVE_BG}} !important;
+}
+
+.tab-label {
+    color: {{FIREFOX_FG}} !important;
+}
+
+#urlbar-background {
+    background-color: {{FIREFOX_URLBAR_BG}} !important;
+    border-color: {{FIREFOX_BORDER}} !important;
+    box-shadow: none !important;
+}
+
+#urlbar,
+#urlbar:focus-within {
+    color: {{FIREFOX_URLBAR_FG}} !important;
+}
+
+#urlbar:focus-within > #urlbar-background {
+    box-shadow: none !important;
+}

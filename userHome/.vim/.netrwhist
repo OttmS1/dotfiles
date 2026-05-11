@@ -1,0 +1,12 @@
+let g:netrw_dirhistmax  =10
+let g:netrw_dirhistcnt =5
+let g:netrw_dirhist_5='/home/nolan/bashScripts'
+let g:netrw_dirhist_4='/home/nolan/dotfiles/.config/polybar'
+let g:netrw_dirhist_3='/home/nolan/.config'
+let g:netrw_dirhist_2='/home/nolan/dotfiles/.config/i3'
+let g:netrw_dirhist_1='/home/nolan/.config/alacritty'
+let g:netrw_dirhist_0='/home/nolan/.config'
+let g:netrw_dirhist_9='/home/nolan'
+let g:netrw_dirhist_8='/home/nolan/.vim'
+let g:netrw_dirhist_7='/home/nolan/.vim/plugged'
+let g:netrw_dirhist_6='/home/nolan/.vim/plugged/spaceduck'

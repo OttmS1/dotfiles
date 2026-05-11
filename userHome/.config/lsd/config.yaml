@@ -1,0 +1,41 @@
+classic: false
+
+blocks:
+  - permission
+  - user
+  - group
+  - size
+  - date
+  - name
+
+color:
+  when: auto
+  theme: custom
+
+date: relative
+
+dereference: false
+
+icons:
+  when: auto
+  theme: fancy
+  separator: " "
+
+layout: grid
+
+size: default
+
+permission: rwx
+
+sorting:
+  column: name
+  reverse: false
+  dir-grouping: first
+
+total-size: false
+
+hyperlink: auto
+
+symlink-arrow: ⇒
+
+header: false

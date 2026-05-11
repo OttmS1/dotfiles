@@ -1,5 +1,5 @@
 THEME_NAME=nord
-WALLPAPER=nord-bg.png
+WALLPAPER=~/themeux/themes/walls/nord.png
 VIM_COLORSCHEME_PLUGIN=arcticicestudio/nord-vim
 
 # zsh

@@ -1,5 +1,5 @@
 THEME_NAME=spaceduck
-WALLPAPER=time.png
+WALLPAPER=~/themeux/themes/walls/spaceduck.png
 VIM_COLORSCHEME_PLUGIN=pineapplegiant/spaceduck
 
 # zsh
@@ -22,7 +22,7 @@ INDICATOR_COLOR=#ce6f8f
 # alacritty
 ALACRITTY_BG=#0f111b
 ALACRITTY_FG=#ecf0c1
-ALACRITTY_CURSOR=#61ffca
+ALACRITTY_CURSOR=#7a5ccc
 ALACRITTY_SEPERATOR=#ecf0c1
 ALACRITTY_OPACITY=0.80
 ALACRITTY_NORMAL_RED=#e33400

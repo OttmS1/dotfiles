@@ -3,7 +3,7 @@ set $mod Mod4
 font pango:Iosevka Nerd Font Bold 12
 
 exec --no-startup-id dex --autostart --environment i3
-exec_always --no-startup-id feh --bg-scale -p ~/walls/{{WALLPAPER}}
+exec_always --no-startup-id feh --bg-scale -p {{WALLPAPER}}
 exec_always --no-startup-id $HOME/themeux/userHome/.config/polybar/launch.sh
 
 set $TERMINAL alacritty

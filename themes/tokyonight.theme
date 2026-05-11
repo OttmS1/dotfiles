@@ -1,5 +1,5 @@
 THEME_NAME=tokyonight
-WALLPAPER=penguin-tokyo.png
+WALLPAPER=~/themeux/themes/walls/tokyonight.png
 VIM_COLORSCHEME_PLUGIN=ghifarit53/tokyonight-vim
 
 # zsh

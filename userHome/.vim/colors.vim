@@ -5,7 +5,7 @@ set termguicolors
 colorscheme {{THEME_NAME}}
 
 let g:lightline = {
-         \ 'colorscheme': '{{THEME_NAME}}',
+         \ 'colorscheme': 'themeux',
    \ 'separator': { 'left': '', 'right': '' },
    \ 'subseparator': { 'left': '', 'right': '' },
    \ 'active': {

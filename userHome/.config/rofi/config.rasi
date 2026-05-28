@@ -1,0 +1,126 @@
+configuration {
+    modi:                   "drun,run,window";
+    show-icons:             false;
+    terminal:               "alacritty";
+    drun-display-format:    "{name}";
+    font:                   "Iosevka Nerd Font Mono Bold 13";
+    kb-cancel:              "Escape,Super+d";
+}
+
+* {
+    bg:       {{POLYBAR_BG}};
+    fg:       {{POLYBAR_FG}};
+    accent:   {{POLYBAR_PRIMARY}};
+    subtle:   {{POLYBAR_ACCENT}};
+    inactive: #717197;
+    urgent:   #ff6767;
+
+    background-color: transparent;
+    text-color:       @fg;
+    border:           0;
+    margin:           0;
+    padding:          0;
+}
+
+window {
+    background-color: @bg;
+    border:           1px solid;
+    border-color:     @accent;
+    border-radius:    0;
+    width:            480px;
+    anchor:           south east;
+    location:         south east;
+    x-offset:         -12px;
+    y-offset:         -12px;
+}
+
+mainbox {
+    padding: 0;
+    spacing: 0;
+}
+
+inputbar {
+    border-bottom: 1px solid;
+    border-color:  @accent;
+    padding:       8px 10px;
+    spacing:       6px;
+    children:      [prompt, entry];
+}
+
+prompt {
+    text-color: @accent;
+}
+
+entry {
+    background-color:  @bg;
+    text-color:        @fg;
+    placeholder-color: @inactive;
+    placeholder:       "search...";
+    cursor:            text;
+}
+
+listview {
+    background-color: @bg;
+    lines:            8;
+    columns:          1;
+    spacing:          0;
+    scrollbar:        false;
+    padding:          4px 0;
+}
+
+element {
+    background-color: @bg;
+    text-color:       @fg;
+    padding:          5px 10px;
+}
+
+element normal.normal {
+    background-color: @bg;
+    text-color:       @fg;
+}
+
+element selected.normal {
+    background-color: @bg;
+    text-color:       @accent;
+}
+
+element normal.urgent {
+    background-color: @bg;
+    text-color:       @urgent;
+}
+
+element selected.urgent {
+    background-color: @bg;
+    text-color:       @urgent;
+}
+
+element alternate.urgent {
+    background-color: @bg;
+    text-color:       @urgent;
+}
+
+element normal.active {
+    background-color: @bg;
+    text-color:       @subtle;
+}
+
+element selected.active {
+    background-color: @bg;
+    text-color:       @subtle;
+}
+
+element alternate.normal {
+    background-color: @bg;
+    text-color:       @fg;
+}
+
+element alternate.active {
+    background-color: @bg;
+    text-color:       @subtle;
+}
+
+element-text {
+    background-color: transparent;
+    text-color:       inherit;
+    vertical-align:   0.5;
+}

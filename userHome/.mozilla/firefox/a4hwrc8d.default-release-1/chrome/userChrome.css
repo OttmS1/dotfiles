@@ -2,23 +2,118 @@
 /* requires toolkit.legacyUserProfileCustomizations.stylesheets = true in about:config */
 
 :root {
+    /* Firefox 128+ accent system — this is the purple source */
+    --color-accent-primary: {{FIREFOX_ACCENT}} !important;
+    --color-accent-primary-hover: {{FIREFOX_ACCENT}} !important;
+    --color-accent-primary-active: {{FIREFOX_ACCENT}} !important;
+
+    /* Legacy LWT theming */
+    --lwt-accent-color: {{FIREFOX_BG}} !important;
+    --lwt-text-color: {{FIREFOX_FG}} !important;
+    --lwt-tab-line-color: transparent !important;
+    --tab-line-color: transparent !important;
+
+    /* Toolbar */
     --toolbar-bgcolor: {{FIREFOX_BG}} !important;
     --toolbar-color: {{FIREFOX_FG}} !important;
-    --chrome-content-separator-color: {{FIREFOX_BORDER}} !important;
+
+    /* Borders */
+    --chrome-content-separator-color: transparent !important;
+
+    /* Tabs */
     --tab-selected-bgcolor: {{FIREFOX_TAB_ACTIVE_BG}} !important;
+
+    /* Focus rings */
     --focus-outline-color: {{FIREFOX_ACCENT}} !important;
-    --lwt-tab-line-color: {{FIREFOX_ACCENT}} !important;
+
+    /* Panels / popups */
     --arrowpanel-background: {{FIREFOX_URLBAR_BG}} !important;
-    --arrowpanel-color: {{FIREFOX_URLBAR_FG}} !important;
-    --arrowpanel-border-color: {{FIREFOX_BORDER}} !important;
+    --arrowpanel-color: {{FIREFOX_FG}} !important;
+    --arrowpanel-border-color: transparent !important;
+    --panel-background: {{FIREFOX_BG}} !important;
+    --panel-color: {{FIREFOX_FG}} !important;
+
+    /* Sidebar */
+    --sidebar-background-color: {{FIREFOX_BG}} !important;
+    --sidebar-text-color: {{FIREFOX_FG}} !important;
+    --sidebar-border-color: transparent !important;
+
+    /* URL bar internals (Firefox 128+) */
+    --urlbar-box-bgcolor: {{FIREFOX_URLBAR_BG}} !important;
+    --urlbar-box-focus-bgcolor: {{FIREFOX_URLBAR_BG}} !important;
+    --urlbar-box-hover-bgcolor: {{FIREFOX_URLBAR_BG}} !important;
+    --urlbar-box-text-color: {{FIREFOX_FG}} !important;
+}
+
+/* Toolbars */
+#navigator-toolbox,
+#nav-bar,
+#TabsToolbar,
+#PersonalToolbar {
+    background: {{FIREFOX_BG}} !important;
+    background-image: none !important;
+    color: {{FIREFOX_FG}} !important;
+    border-radius: 0 !important;
 }
 
 #navigator-toolbox {
-    background-color: {{FIREFOX_BG}} !important;
-    color: {{FIREFOX_FG}} !important;
-    border-bottom: 1px solid {{FIREFOX_BORDER}} !important;
+    border-bottom: 1px solid {{FIREFOX_ACCENT}} !important;
+    border-radius: 0 !important;
 }
 
+#nav-bar,
+#nav-bar > *,
+#urlbar,
+#urlbar-background,
+#outer-wrapper {
+    border-radius: 0 !important;
+}
+
+#outer-wrapper,
+#browser,
+#appcontent {
+    border-inline-start: none !important;
+    border-left: none !important;
+}
+
+/* Sidebar */
+#sidebar-main {
+    background-color: {{FIREFOX_BG}} !important;
+    color: {{FIREFOX_FG}} !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    outline: none !important;
+    --sidebar-background-color: {{FIREFOX_BG}} !important;
+    --panel-background: {{FIREFOX_BG}} !important;
+    --lwt-accent-color: {{FIREFOX_BG}} !important;
+    --color-accent-primary: {{FIREFOX_ACCENT}} !important;
+}
+
+#sidebar-splitter {
+    -moz-appearance: none !important;
+    appearance: none !important;
+    border: none !important;
+    background: {{FIREFOX_BG}} !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    min-width: 1px !important;
+    width: 1px !important;
+}
+
+#browser {
+    background-color: {{FIREFOX_BG}} !important;
+}
+
+#sidebar-launcher,
+#sidebar-launcher-container {
+    border: none !important;
+    border-inline-end: none !important;
+    border-right: none !important;
+    box-shadow: none !important;
+}
+
+/* Tabs */
 .tab-background:is([selected], [multiselected]) {
     background-color: {{FIREFOX_TAB_ACTIVE_BG}} !important;
 }
@@ -31,17 +126,98 @@
     color: {{FIREFOX_FG}} !important;
 }
 
+/* URL bar */
+#urlbar {
+    background-color: {{FIREFOX_BG}} !important;
+}
+
 #urlbar-background {
     background-color: {{FIREFOX_URLBAR_BG}} !important;
-    border-color: {{FIREFOX_BORDER}} !important;
+    border-color: transparent !important;
     box-shadow: none !important;
 }
 
 #urlbar,
 #urlbar:focus-within {
-    color: {{FIREFOX_URLBAR_FG}} !important;
+    color: {{FIREFOX_FG}} !important;
 }
 
 #urlbar:focus-within > #urlbar-background {
     box-shadow: none !important;
+}
+
+/* URL bar input text */
+#urlbar .urlbar-input-container,
+#urlbar .urlbar-input {
+    background-color: {{FIREFOX_URLBAR_BG}} !important;
+    color: {{FIREFOX_FG}} !important;
+}
+
+/* URL bar dropdown — hidden entirely */
+#urlbar[focused] .urlbarView {
+    display: none !important;
+}
+
+#urlbar-results,
+.urlbarView,
+.urlbarView-body-outer,
+.urlbarView-body-inner,
+.search-one-offs {
+    background: {{FIREFOX_URLBAR_BG}} !important;
+    color: {{FIREFOX_FG}} !important;
+    border-color: transparent !important;
+}
+
+.urlbarView-row {
+    color: {{FIREFOX_FG}} !important;
+    background: transparent !important;
+}
+
+.urlbarView-row:hover,
+.urlbarView-row[selected] {
+    background: {{FIREFOX_TAB_ACTIVE_BG}} !important;
+}
+
+.urlbarView-url {
+    color: {{FIREFOX_ACCENT}} !important;
+}
+
+.search-one-offs {
+    border-top-color: {{FIREFOX_URLBAR_BG}} !important;
+}
+
+/* Context menu */
+#contentAreaContextMenu,
+menupopup {
+    appearance: none !important;
+    background: {{FIREFOX_BG}} !important;
+    color: {{FIREFOX_FG}} !important;
+    border: none !important;
+    border-radius: 0 !important;
+}
+
+#contentAreaContextMenu .menupopup-internal-box,
+menupopup .menupopup-internal-box {
+    background: {{FIREFOX_BG}} !important;
+    border-radius: 0 !important;
+}
+
+menuitem,
+menu {
+    appearance: none !important;
+    color: {{FIREFOX_FG}} !important;
+    background: transparent !important;
+}
+
+menuitem:hover,
+menu:hover,
+menuitem[_moz-menuactive="true"],
+menu[_moz-menuactive="true"] {
+    background: {{FIREFOX_TAB_ACTIVE_BG}} !important;
+    color: {{FIREFOX_FG}} !important;
+}
+
+menuseparator {
+    appearance: none !important;
+    border-top: 1px solid {{FIREFOX_URLBAR_BG}} !important;
 }

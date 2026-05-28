@@ -12,4 +12,3 @@
 #   *.swp              skip all vim swap files
 #   .config/foo/bar    skip exactly that relative path
 
-.vim/plugged/*

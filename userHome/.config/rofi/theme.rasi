@@ -1,0 +1,105 @@
+* {
+    bg:       {{POLYBAR_BG}};
+    fg:       {{POLYBAR_FG}};
+    accent:   {{POLYBAR_PRIMARY}};
+    subtle:   {{POLYBAR_ACCENT}};
+    inactive: #717197;
+    urgent:   #ff6767;
+
+    background-color: transparent;
+    text-color:       @fg;
+    border:           0;
+    margin:           0;
+    padding:          0;
+}
+
+window {
+    background-color: @bg;
+    border:           1px solid;
+    border-color:     @accent;
+    border-radius:    0;
+    width:            480px;
+    anchor:           south east;
+    location:         south east;
+    x-offset:         -12px;
+    y-offset:         -12px;
+}
+
+mainbox {
+    padding: 0;
+    spacing: 0;
+}
+
+inputbar {
+    border-bottom: 1px solid;
+    border-color:  @accent;
+    padding:       8px 10px;
+    spacing:       6px;
+    children:      [prompt, entry];
+}
+
+prompt {
+    text-color: @accent;
+}
+
+entry {
+    background-color:  @bg;
+    text-color:        @fg;
+    placeholder-color: @inactive;
+    placeholder:       "search...";
+    cursor:            text;
+}
+
+listview {
+    background-color: @bg;
+    lines:            8;
+    columns:          1;
+    spacing:          0;
+    scrollbar:        false;
+    padding:          4px 0;
+}
+
+element {
+    background-color: @bg;
+    text-color:       @fg;
+    padding:          5px 10px;
+    children:         [textbox-arrow, element-text];
+}
+
+element selected {
+    background-color: @bg;
+    text-color:       @fg;
+}
+
+textbox-arrow {
+    str:              "→ ";
+    expand:           false;
+    background-color: transparent;
+    text-color:       transparent;
+}
+
+element selected textbox-arrow {
+    text-color: @accent;
+}
+
+element urgent {
+    text-color: @urgent;
+}
+
+element active {
+    text-color: @subtle;
+}
+
+element-text {
+    background-color: transparent;
+    text-color:       inherit;
+    vertical-align:   0.5;
+}
+
+tooltip {
+    background-color: @bg;
+    border:           1px solid;
+    border-color:     @accent;
+    text-color:       @fg;
+    padding:          4px 8px;
+}

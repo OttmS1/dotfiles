@@ -7,7 +7,13 @@ let lspServers = [
       \   filetype: ['cpp'],
       \   path: '$HOME/github/ccls/Release/ccls',
       \   args: []
-      \ }
+      \ },
+      \ #{
+      \   name: 'pylsp',
+      \   filetype: ['py'],
+      \   path: '/usr/bin/pylsp',
+      \   args: []
+      \ },
       \ ]
 
 autocmd User LspSetup call LspAddServer(lspServers)

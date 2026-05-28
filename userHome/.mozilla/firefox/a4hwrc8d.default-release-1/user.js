@@ -26,6 +26,7 @@ user_pref("gfx.x11-egl.force-disabled", true);
 user_pref("layers.acceleration.force-enabled", true);
 
 // --- UI & Appearance ---
+user_pref("ui.systemUsesDarkTheme", 1);
 user_pref("browser.compactmode.show", true);
 user_pref("browser.uidensity", 1);
 user_pref("browser.theme.toolbar-theme", 0);
@@ -84,7 +85,7 @@ user_pref("signon.firefoxRelay.showToAllBrowsers", true);
 user_pref("dom.forms.autocomplete.formautofill", true);
 
 // --- Extensions ---
-user_pref("extensions.activeThemeID", "{733264f9-3f7e-42be-9112-bf597c0181ee}");
+user_pref("extensions.activeThemeID", "firefox-compact-dark@mozilla.org");
 user_pref("extensions.pictureinpicture.enable_picture_in_picture_overrides", true);
 user_pref("extensions.webcompat.enable_interventions", true);
 user_pref("extensions.webcompat.enable_shims", true);

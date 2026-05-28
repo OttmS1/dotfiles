@@ -59,6 +59,4 @@ if [ "$connected_monitors" -gt 1 ]; then
     ~/bashScripts/launchVertMon.sh &
 fi
 
-python3 "$HOME/startup_animation.py"
-
 exec i3

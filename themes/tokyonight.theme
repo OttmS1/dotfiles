@@ -10,7 +10,7 @@ LIGHTLINE_REPLACE_BG=#ff9e64
 LIGHTLINE_VISUAL_BG=#bb9af7
 LIGHTLINE_INACTIVE_FG=#414868
 LIGHTLINE_INACTIVE_BG=#1a1b26
-WALLPAPER=~/themeux/themes/walls/tokyonight.png
+WALLPAPER=~/gitclones/dotfiles/themes/walls/tokyonight.png
 VIM_COLORSCHEME_PLUGIN=ghifarit53/tokyonight-vim
 
 # zsh

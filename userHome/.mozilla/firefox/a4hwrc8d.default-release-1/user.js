@@ -58,7 +58,7 @@ user_pref("browser.newtabpage.activity-stream.showSearch", false);
 user_pref("browser.newtabpage.activity-stream.showSponsored", false);
 user_pref("browser.newtabpage.activity-stream.showSponsoredTopSites", false);
 user_pref("browser.newtabpage.activity-stream.showWeather", false);
-user_pref("browser.newtabpage.activity-stream.newtabWallpapers.customWallpaper.theme", "dark");
+user_pref("browser.newtabpage.activity-stream.newtabWallpapers.wallpaper", "solid-color-picker-{{ALACRITTY_BG}}");
 
 // --- Search & URL Bar ---
 user_pref("browser.urlbar.placeholderName", "DuckDuckGo");

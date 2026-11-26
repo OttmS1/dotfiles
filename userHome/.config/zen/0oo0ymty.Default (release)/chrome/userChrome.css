@@ -1,0 +1,272 @@
+/* userChrome.css — Zen Browser (themeux template)
+ *
+ * Loads the Nebula theme (chrome/nebula/, upstream files, kept unchanged), then
+ * overrides its colours with the active themeux theme ([zen] table).
+ * Needs toolkit.legacyUserProfileCustomizations.stylesheets = true (set in user.js).
+ */
+
+/* Nebula */
+@import url("nebula/chrome.css");
+
+/* Nebula's config.css reads its settings from Sine mod prefs (--var-nebula-*).
+ * Without Sine those are undefined, so set every value here; these load after
+ * Nebula and win the cascade. */
+:root {
+    /* Zen's own palette (inline workspace gradient styles lose to !important here) */
+    --zen-primary-color: {{zen.accent}} !important;
+    --zen-colors-primary: {{zen.surface}} !important;
+    --zen-colors-secondary: {{zen.surface_high}} !important;
+    --zen-colors-tertiary: {{zen.bg}} !important;
+    --zen-colors-border: {{zen.border}} !important;
+    --zen-themed-toolbar-bg: {{zen.bg}} !important;
+    --toolbar-bgcolor: {{zen.bg}} !important;
+    --toolbar-color: {{zen.fg}} !important;
+    --toolbox-textcolor: {{zen.fg}} !important;
+    --focus-outline-color: {{zen.accent}} !important;
+
+    /* Nebula: glass & layout */
+    --nebula-glass: blur(32px) saturate(140%) !important;
+    --nebula-color-glass: color-mix(in srgb, {{zen.bg}} 40%, transparent) !important;
+    --nebula-border-radius: 13px !important;
+    --nebula-essentials-width: 60px !important;
+    --nebula-workspace-grayscale: 100% !important;
+
+    /* Nebula: tab colours */
+    --nebula-color-min: color-mix(in srgb, {{zen.surface}} 30%, transparent) !important;
+    --nebula-color: color-mix(in srgb, {{zen.surface}} 55%, transparent) !important;
+    --nebula-color-hover: color-mix(in srgb, {{zen.surface_high}} 65%, transparent) !important;
+    --nebula-color-selected: color-mix(in srgb, {{zen.accent}} 22%, {{zen.surface_high}}) !important;
+    --nebula-color-shadow: rgb(0 0 0 / 55%) !important;
+}
+
+/* Solid backgrounds. Nebula makes these transparent (it expects a transparent
+ * window), which shows up white when transparency is off. :root:root beats
+ * Nebula's :root[nebula-zen-gradient-contrast-zero] rule. */
+:root:root {
+    color-scheme: dark !important;
+    --toolbar-color-scheme: dark !important;
+    --zen-main-browser-background: {{zen.bg}} !important;
+    --zen-main-browser-background-old: {{zen.bg}} !important;
+    --zen-main-browser-background-toolbar: {{zen.bg}} !important;
+    --zen-main-browser-background-toolbar-old: {{zen.bg}} !important;
+    --zen-themed-toolbar-bg-transparent: {{zen.bg}} !important;
+    --zen-background-opacity: 1 !important;
+    --nebula-ui-tint: {{zen.bg}} !important;
+    --nebula-website-tint: {{zen.bg}} !important;
+    --arrowpanel-background: {{zen.surface}} !important;
+    --arrowpanel-color: {{zen.fg}} !important;
+}
+
+/* Zen draws the window background with two cross-fading pseudo-elements */
+.zen-browser-generic-background::before,
+.zen-browser-generic-background::after {
+    background: {{zen.bg}} !important;
+}
+
+#zen-main-app-wrapper,
+#navigator-toolbox,
+#browser,
+#tabbrowser-tabpanels,
+browser[transparent="true"] {
+    background: {{zen.bg}} !important;
+}
+
+/* High-contrast text. Zen defaults text to 80% white (and sets it inline from
+ * the workspace gradient), and Nebula fades several labels with opacity. Put
+ * every text colour on the theme foreground. :root:root also beats Zen's
+ * :root[zen-private-window] / [zen-unsynced-window] overrides. */
+:root:root {
+    color: {{zen.fg}} !important;
+    --toolbar-text-color: {{zen.fg}} !important;
+    --toolbox-textcolor: {{zen.fg}} !important;
+    --toolbox-textcolor-inactive: {{zen.fg}} !important;
+    --toolbar-color: {{zen.fg}} !important;
+    --toolbar-field-color: {{zen.fg}} !important;
+    --toolbar-field-focus-color: {{zen.fg}} !important;
+    --lwt-text-color: {{zen.fg}} !important;
+    --tab-selected-textcolor: {{zen.fg}} !important;
+    --tab-text-color: {{zen.fg}} !important;
+    --sidebar-text-color: {{zen.fg}} !important;
+    --text-color: {{zen.fg}} !important;
+    --text-color-deemphasized: {{zen.fg}} !important;
+    --panel-color: {{zen.fg}} !important;
+    --panel-description-color: {{zen.fg}} !important;
+    --menu-color: {{zen.fg}} !important;
+    --urlbarView-secondary-text-color: {{zen.fg}} !important;
+}
+
+/* Labels that Zen or Nebula dim with opacity or a fixed grey */
+.tab-label,
+.tab-secondary-label,
+.tab-label-container,
+.tab-list-item-secondary-label,
+#urlbar,
+#urlbar .urlbar-input,
+.urlbarView-title,
+.urlbarView-url,
+.urlbarView-action,
+.urlbarView-title-separator,
+.sidebar-panel,
+#sidebar-header,
+#sidebar-title,
+#zen-current-workspace-indicator,
+.zen-current-workspace-indicator-name,
+#zen-workspaces-button .subviewbutton,
+#zen-workspaces-button .subviewbutton::after,
+.subviewbutton,
+.toolbarbutton-text,
+menuitem,
+menu,
+menu > .menu-text,
+menuitem > .menu-text,
+label:not(.zen-tab-sublabel),
+description {
+    color: {{zen.fg}} !important;
+    opacity: 1 !important;
+}
+
+/* URL bar, including the floating new-tab search bar. Zen and Nebula paint the
+ * open bar with light-dark() colours (white in light mode). */
+#urlbar,
+#urlbar[open],
+#urlbar[breakout-extend],
+#urlbar[zen-floating-urlbar="true"] {
+    --zen-urlbar-background-base: {{zen.surface}} !important;
+    --zen-urlbar-background-transparent: {{zen.surface}} !important;
+    --toolbar-field-background-color: {{zen.surface}} !important;
+    --toolbar-field-focus-background-color: {{zen.surface}} !important;
+    --urlbar-box-bgcolor: {{zen.surface_high}} !important;
+    --urlbar-box-focus-bgcolor: {{zen.surface_high}} !important;
+    --urlbar-box-hover-bgcolor: {{zen.surface_high}} !important;
+    --urlbar-box-active-bgcolor: {{zen.surface_high}} !important;
+    --urlbar-box-text-color: {{zen.fg}} !important;
+    --urlbarView-highlight-background: {{zen.surface_high}} !important;
+    --urlbarView-highlight-color: {{zen.fg}} !important;
+    --urlbarView-hover-background: {{zen.surface_high}} !important;
+    color-scheme: dark !important;
+}
+
+#urlbar[open] .urlbar-background,
+#urlbar[breakout-extend] .urlbar-background,
+#urlbar[zen-floating-urlbar="true"] .urlbar-background {
+    background: {{zen.surface}} !important;
+    outline: 1px solid {{zen.border}} !important;
+}
+
+/* Nebula's dimming overlay behind the floating bar */
+#Nebula-urlbar-background {
+    background-color: {{zen.bg}} !important;
+}
+
+#urlbar .urlbarView,
+#urlbar .urlbarView-body-outer,
+#urlbar .urlbarView-body-inner,
+#urlbar .search-one-offs {
+    background: transparent !important;
+    color: {{zen.fg}} !important;
+    border-color: {{zen.border}} !important;
+}
+
+#urlbar .urlbarView-row:hover > .urlbarView-row-inner,
+#urlbar .urlbarView-row[selected] > .urlbarView-row-inner,
+#urlbar .urlbarView-row[selected] {
+    background: {{zen.surface_high}} !important;
+    color: {{zen.fg}} !important;
+}
+
+#urlbar .urlbarView-url,
+#urlbar .urlbarView-row[selected] .urlbarView-url {
+    color: {{zen.accent}} !important;
+}
+
+#urlbar .urlbar-input::placeholder {
+    color: {{zen.fg}} !important;
+    opacity: 0.6 !important;
+}
+
+#urlbar .urlbar-input::selection {
+    background: {{zen.accent}} !important;
+    color: {{zen.bg}} !important;
+}
+
+/* Menus and panels: bookmark folder dropdowns, bookmarks menu, context menus,
+ * app menu, extensions/downloads panels. On Linux these draw with native GTK
+ * (white) unless appearance is turned off. */
+:root:root {
+    --menu-background-color: {{zen.surface}} !important;
+    --menu-color: {{zen.fg}} !important;
+    --menu-border-color: {{zen.border}} !important;
+    --menuitem-hover-background-color: {{zen.surface_high}} !important;
+    --menuitem-disabled-hover-background-color: transparent !important;
+    --panel-background: {{zen.surface}} !important;
+    --panel-border-color: {{zen.border}} !important;
+    --panel-separator-color: {{zen.border}} !important;
+    --arrowpanel-background: {{zen.surface}} !important;
+    --arrowpanel-color: {{zen.fg}} !important;
+    --arrowpanel-border-color: {{zen.border}} !important;
+    --button-hover-bgcolor: {{zen.surface_high}} !important;
+    --panel-item-hover-bgcolor: {{zen.surface_high}} !important;
+    --panel-item-active-bgcolor: {{zen.surface_high}} !important;
+}
+
+menupopup,
+panel {
+    appearance: none !important;
+    -moz-default-appearance: none !important;
+    color-scheme: dark !important;
+    --panel-background: {{zen.surface}} !important;
+    --panel-color: {{zen.fg}} !important;
+    --panel-border-color: {{zen.border}} !important;
+}
+
+menupopup::part(content),
+panel::part(content),
+menupopup .menupopup-internal-box,
+.panel-arrowcontent,
+.panel-subview-body,
+panelview {
+    background: {{zen.surface}} !important;
+    color: {{zen.fg}} !important;
+    border-color: {{zen.border}} !important;
+}
+
+menuitem:is(:hover, [_moz-menuactive="true"]):not([disabled="true"]),
+menu:is(:hover, [_moz-menuactive="true"], [open]):not([disabled="true"]),
+.subviewbutton:not([disabled="true"]):hover {
+    background: {{zen.surface_high}} !important;
+    color: {{zen.fg}} !important;
+}
+
+menuseparator,
+toolbarseparator {
+    appearance: none !important;
+    border-top: 1px solid {{zen.border}} !important;
+    border-image: none !important;
+}
+
+/* Keep disabled items visibly disabled */
+menuitem[disabled="true"],
+menu[disabled="true"],
+.subviewbutton[disabled="true"] {
+    opacity: 0.5 !important;
+}
+
+/* Bookmarks/history sidebar trees */
+treechildren::-moz-tree-cell-text {
+    color: {{zen.fg}} !important;
+}
+treechildren::-moz-tree-cell-text(selected) {
+    color: {{zen.fg}} !important;
+}
+
+/* Hide the "Back to pinned url" sublabel. Every tab has this label (Zen hides it
+ * with opacity 0 until the reset-pin button is hovered); match it by its default
+ * text so sublabels set by live folders etc. still show. Keep the title centred. */
+.zen-tab-sublabel[data-l10n-args*="zen-default-pinned"] {
+    display: none !important;
+}
+.tabbrowser-tab:not([zen-show-sublabel]) .tab-label {
+    transform: none !important;
+}
+
+/* Add additional CSS below */

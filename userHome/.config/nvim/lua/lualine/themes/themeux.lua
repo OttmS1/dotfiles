@@ -1,16 +1,17 @@
 local colors = {
-    normal_fg    = "{{LIGHTLINE_NORMAL_FG}}",
-    normal_bg    = "{{LIGHTLINE_NORMAL_BG}}",
-    secondary_fg = "{{LIGHTLINE_SECONDARY_FG}}",
-    secondary_bg = "{{LIGHTLINE_SECONDARY_BG}}",
-    middle_fg    = "{{LIGHTLINE_MIDDLE_FG}}",
-    middle_bg    = "{{LIGHTLINE_MIDDLE_BG}}",
-    insert_bg    = "{{LIGHTLINE_INSERT_BG}}",
-    replace_bg   = "{{LIGHTLINE_REPLACE_BG}}",
-    visual_bg    = "{{LIGHTLINE_VISUAL_BG}}",
-    inactive_fg  = "{{LIGHTLINE_INACTIVE_FG}}",
-    inactive_bg  = "{{LIGHTLINE_INACTIVE_BG}}",
+    normal_fg    = "{{nvim.status.normal.fg}}",
+    normal_bg    = "{{nvim.status.normal.bg}}",
+    secondary_fg = "{{nvim.status.secondary.fg}}",
+    secondary_bg = "{{nvim.status.secondary.bg}}",
+    middle_fg    = "{{nvim.status.middle.fg}}",
+    middle_bg    = "{{nvim.status.middle.bg}}",
+    insert_bg    = "{{nvim.status.insert.bg}}",
+    replace_bg   = "{{nvim.status.replace.bg}}",
+    visual_bg    = "{{nvim.status.visual.bg}}",
+    inactive_fg  = "{{nvim.status.inactive.fg}}",
+    inactive_bg  = "{{nvim.status.inactive.bg}}",
   }
+
 
   return {
     normal = {

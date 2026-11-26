@@ -1,0 +1,77 @@
+# themeux hooks: commands that reload programs after `themeux apply`.
+#
+# After an apply, a hook runs only when one of its `files` changed. Run
+# `themeux reload [name...]` to run them by hand, or `themeux apply --no-hooks`
+# to skip them.
+#
+#   [hooks.<name>]
+#   files   = ["pattern", ...]  optional; relative to userHome/, same rules as
+#                               themeux.ignore (no slash = match file name at any depth).
+#                               Leave out to run on every apply.
+#   when    = "shell test"      optional; hook is skipped unless this exits 0
+#   run     = "command"         required; run with bash
+#   detach  = true              optional; don't wait (for restarting daemons).
+#                               Output goes to ~/.cache/themeux/hooks.log
+#   timeout = 10                optional; seconds before a waiting hook is killed
+#
+# Hooks get $THEMEUX_THEME, $THEMEUX_DIR and $THEMEUX_CHANGED (matching changed
+# files, one per line).
+#
+# Not listed because they reload on their own: Hyprland (watches hyprland.lua),
+# alacritty (live_config_reload). Picked up next time they start: zsh, rofi, lsd,
+# btop, firefox, Claude Code. Firefox and Zen live-reload userChrome.css when
+# the autoconfig loader is installed (make firefox-autoconfig / zen-autoconfig).
+
+# Hyprland reloads its own config; hyprpaper only reads its config at startup, so
+# switch the wallpaper over IPC instead. Restarting hyprpaper would leave a moment
+# with no wallpaper, showing Hyprland's default background.
+[hooks.hyprpaper]
+files = [".config/hypr/hyprpaper.conf"]
+when = "pgrep -x Hyprland >/dev/null"
+run = '''
+conf=~/.config/hypr/hyprpaper.conf
+path=$(sed -n 's/^[[:space:]]*path[[:space:]]*=[[:space:]]*//p' "$conf" | head -1)
+fit=$(sed -n 's/^[[:space:]]*fit_mode[[:space:]]*=[[:space:]]*//p' "$conf" | head -1)
+path=${path/#\~/$HOME}
+if pgrep -x hyprpaper >/dev/null; then
+    hyprctl hyprpaper wallpaper ",$path${fit:+,$fit}" >/dev/null
+else
+    setsid -f hyprpaper >/dev/null 2>&1
+fi
+'''
+
+# restart (not reload) so exec_always re-runs: feh wallpaper + polybar launch.sh
+[hooks.i3]
+files = [".config/i3/*", ".config/polybar/*"]
+when = "pgrep -x i3 >/dev/null"
+run = "i3-msg -q restart"
+
+[hooks.tmux]
+files = [".config/tmux/*"]
+when = "tmux has-session 2>/dev/null"
+run = "tmux source-file ~/.config/tmux/tmux.conf"
+
+# Every running nvim listens on a socket; tell each one to reload the
+# colorscheme and rebuild lualine with the new theme.
+[hooks.nvim]
+files = [".config/nvim/colors/*", ".config/nvim/lua/lualine/*"]
+when = "compgen -G \"${XDG_RUNTIME_DIR:-/run/user/$UID}/nvim.*.0\" >/dev/null"
+run = '''
+for sock in "${XDG_RUNTIME_DIR:-/run/user/$UID}"/nvim.*.0; do
+    [[ -S "$sock" ]] || continue
+    nvim --server "$sock" --remote-expr 'execute("lua package.loaded[\"lualine.themes.themeux\"] = nil; vim.cmd.colorscheme(\"themeux\"); pcall(vim.cmd, \"Lazy reload lualine.nvim\")")' >/dev/null \
+        || echo "could not reach $sock" >&2
+done
+'''
+
+[hooks.zsh]
+files = [".zshrc"]
+run = "zsh-reload"
+
+# quickshell watches the files it loaded, but themeux swaps them in with a rename,
+# so it never sees the change. Restart it instead.
+[hooks.quickshell]
+files = [".config/quickshell/*"]
+when = "pgrep -x Hyprland >/dev/null"
+detach = true
+run = "qs kill >/dev/null 2>&1; setsid -f qs -d >/dev/null 2>&1"

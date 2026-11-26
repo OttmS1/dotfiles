@@ -1,0 +1,230 @@
+name = "tokyonight"
+wallpaper = "~/gitclones/dotfiles/themes/walls/tokyonight.png"
+
+[vim]
+colorscheme_plugin = "ghifarit53/tokyonight-vim"
+
+[syntax]
+fg = "#c0caf5"
+cmd = "#9ece6a"
+accent = "#bb9af7"
+string = "#e0af68"
+error = "#f7768e"
+dir = "#7dcfff"
+separator = "#9d7cd8"
+focus_bg = "#1f2335"
+indicator = "#ff007c"
+
+[zsh]
+dark_bg = "#1a1b26"
+primary_bg = "#1f2335"
+fg = "#c0caf5"
+git_dirty = "#ff007c"
+
+[alacritty]
+bg = "#16161e"
+fg = "#c0caf5"
+cursor = "#c0caf5"
+separator = "#c0caf5"
+opacity = 0.50
+
+[alacritty.normal]
+red = "#db4b4b"
+green = "#9ece6a"
+yellow = "#e0af68"
+
+[alacritty.bright]
+red = "#f7768e"
+
+[polybar]
+bg = "#16161e"
+fg = "#c0caf5"
+primary = "#9ece6a"
+accent = "#bb9af7"
+purple = "#3d59a1"
+cyan = "#7dcfff"
+yellow = "#e0af68"
+
+[polybar.underline]
+color = "#00000000"
+thickness = 0
+
+[i3]
+bg = "#16161e"
+fg = "#c0caf5"
+inactive_fg = "#ffffff"
+indicator = "#ffffff"
+focused_ws = "#c0caf5"
+
+[hyprland]
+active_border = "rgba(c0caf5ff)"
+inactive_border = "rgba(16161eff)"
+background = "rgb(16161e)"
+
+[firefox]
+bg = "#16161e"
+fg = "#c0caf5"
+accent = "#bb9af7"
+border = "#414868"
+
+[firefox.tab]
+active_bg = "#1f2335"
+inactive_bg = "#16161e"
+
+[firefox.urlbar]
+bg = "#1a1b26"
+fg = "#c0caf5"
+
+[zen]
+bg = "#16161e"
+fg = "#c0caf5"
+accent = "#bb9af7"
+border = "#414868"
+surface = "#1f2335"
+surface_high = "#1a1b26"
+
+[tmux]
+bg = "default"
+fg = "#c0caf5"
+accent = "#9d7cd8"
+inactive = "#bb9af7"
+cmd = "#73daca"
+border = "#c0caf5"
+
+[claude]
+base = "dark"
+fg = "#c0caf5"
+accent = "#bb9af7"
+accent_shimmer = "#d4c0ff"
+inactive = "#414868"
+inactive_shimmer = "#565f89"
+subtle = "#1f2335"
+green = "#9ece6a"
+red = "#f7768e"
+yellow = "#e0af68"
+yellow_shimmer = "#f0cf88"
+orange = "#ff9e64"
+cyan = "#7dcfff"
+cyan_shimmer = "#b0e0ff"
+purple = "#9d7cd8"
+purple_shimmer = "#bb9af7"
+selection = "#283457"
+msg_bg = "#1a1b26"
+msg_bg_hover = "#1f2335"
+
+[claude.diff]
+add_bg = "#1a2c1a"
+rem_bg = "#2c1a1a"
+add_dim = "#141e14"
+rem_dim = "#1e1414"
+add_word = "#9ece6a"
+rem_word = "#f7768e"
+
+# crossterm 256-color codes matching tokyonight palette
+[lsd]
+user = 189
+group = 141
+octal = 141
+inactive = 60
+accent = 141
+dir = 141
+exec = 210
+link = 79
+orphan = 210
+pipe = 179
+sock = 149
+blk = 189
+chr = 141
+archive = 179
+image = 141
+audio = 80
+video = 210
+doc = 189
+code = 149
+config = 179
+
+[lsd.perm]
+read = 149
+write = 179
+exec = 210
+exec_sticky = 5
+acl = 117
+context = 80
+
+[lsd.date]
+recent = 149
+day = 79
+old = 66
+
+[lsd.size]
+small = 189
+medium = 179
+large = 210
+
+[lsd.git]
+new = 149
+modified = 179
+deleted = 210
+
+[btop]
+bg = "#16161e"
+fg = "#c0caf5"
+highlight = "#bb9af7"
+selected_bg = "#3d59a1"
+inactive = "#414868"
+cpu_box = "#bb9af7"
+mem_box = "#9ece6a"
+net_box = "#f7768e"
+proc_box = "#7dcfff"
+green = "#9ece6a"
+red = "#f7768e"
+cyan = "#7dcfff"
+purple = "#bb9af7"
+
+[nvim]
+bg = "#16161e"
+fg = "#c0caf5"
+cyan = "#bb9af7"
+green = "#9ece6a"
+red = "#db4b4b"
+yellow = "#e0af68"
+purple = "#bb9af7"
+string = "#e0af68"
+comment = "#bb9af7"
+sel_bg = "#1f2335"
+line_bg = "#1a1b26"
+
+[nvim.diff]
+add_bg = "#1a2c1a"
+rem_bg = "#2c1a1a"
+
+[nvim.status]
+normal = { fg = "#1a1b26", bg = "#7dcfff" }
+secondary = { fg = "#c0caf5", bg = "#1f2335" }
+middle = { fg = "#414868", bg = "#1a1b26" }
+insert = { bg = "#9ece6a" }
+replace = { bg = "#ff9e64" }
+visual = { bg = "#bb9af7" }
+inactive = { fg = "#414868", bg = "#1a1b26" }
+
+[lightline]
+normal = { fg = "#1a1b26", bg = "#7dcfff" }
+secondary = { fg = "#c0caf5", bg = "#1f2335" }
+middle = { fg = "#414868", bg = "#1a1b26" }
+insert = { bg = "#9ece6a" }
+replace = { bg = "#ff9e64" }
+visual = { bg = "#bb9af7" }
+inactive = { fg = "#414868", bg = "#1a1b26" }
+
+[quickshell]
+bg = "#16161e"
+surface = "#1f2335"
+fg = "#c0caf5"
+muted = "#bb9af7"
+accent = "#7dcfff"
+on_accent = "#1a1b26"
+urgent = "#db4b4b"
+good = "#9ece6a"
+warn = "#e0af68"
+crit = "#db4b4b"
+opacity = 0.90

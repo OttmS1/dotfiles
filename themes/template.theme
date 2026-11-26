@@ -1,0 +1,246 @@
+# Template for `themeux generate-from <wallpaper>`.
+#
+# This is a normal theme file (TOML) whose values may contain {{ expressions }}.
+# Generating a theme fills them in from a palette extracted from the wallpaper;
+# anything without {{ }} is copied as-is, so static options go here directly.
+#
+# Palette names:
+#   name, wallpaper, mode ("dark"/"light"), source (wallpaper's main color)
+#   background, surface_low, surface, surface_high, surface_highest
+#   foreground, foreground_dim, muted, subtle
+#   accent, accent_alt, accent3, on_accent, accent_container, selection, error
+#   red, orange, yellow, green, cyan, blue, purple
+#
+# Filters:  {{ accent | lighten 0.1 }}   {{ green | mix background 0.8 }}
+#   lighten N | darken N | saturate N | mix OTHER N | strip | upper | ansi256
+
+name = "{{name}}"
+wallpaper = "{{wallpaper}}"
+
+[vim]
+colorscheme_plugin = ""
+
+[syntax]
+fg = "{{foreground}}"
+cmd = "{{green}}"
+accent = "{{accent}}"
+string = "{{yellow}}"
+error = "{{error}}"
+dir = "{{cyan}}"
+separator = "{{accent_alt}}"
+focus_bg = "{{muted}}"
+indicator = "{{orange}}"
+
+[zsh]
+primary_bg = "{{surface_high}}"
+dark_bg = "{{background}}"
+fg = "{{foreground}}"
+git_dirty = "{{red}}"
+
+[alacritty]
+bg = "{{background}}"
+fg = "{{foreground}}"
+cursor = "{{accent}}"
+separator = "{{subtle}}"
+opacity = 0.90
+
+[alacritty.normal]
+red = "{{red}}"
+green = "{{green}}"
+yellow = "{{yellow}}"
+
+[alacritty.bright]
+red = "{{red | lighten 0.08}}"
+
+[polybar]
+bg = "{{background}}"
+fg = "{{foreground}}"
+primary = "{{accent}}"
+accent = "{{accent_alt}}"
+purple = "{{purple}}"
+cyan = "{{cyan}}"
+yellow = "{{yellow}}"
+
+[polybar.underline]
+color = "#00000000"
+thickness = 0
+
+[i3]
+bg = "{{background}}"
+fg = "{{foreground}}"
+inactive_fg = "{{muted}}"
+indicator = "{{accent}}"
+focused_ws = "{{accent}}"
+
+[hyprland]
+active_border = "rgba({{accent | strip}}ff)"
+inactive_border = "rgba({{background | strip}}ff)"
+background = "rgb({{background | strip}})"
+
+[firefox]
+bg = "{{background}}"
+fg = "{{foreground}}"
+accent = "{{accent}}"
+border = "{{subtle}}"
+
+[firefox.tab]
+active_bg = "{{surface_high}}"
+inactive_bg = "{{background}}"
+
+[firefox.urlbar]
+bg = "{{surface_highest}}"
+fg = "{{foreground}}"
+
+[zen]
+bg = "{{background}}"
+fg = "{{foreground}}"
+accent = "{{accent}}"
+border = "{{subtle}}"
+surface = "{{surface_high}}"
+surface_high = "{{surface_highest}}"
+
+[tmux]
+bg = "{{background}}"
+fg = "{{foreground}}"
+accent = "{{accent}}"
+inactive = "{{muted}}"
+cmd = "{{green}}"
+border = "{{accent}}"
+
+[claude]
+base = "{{mode}}"
+fg = "{{foreground}}"
+accent = "{{accent}}"
+accent_shimmer = "{{accent | lighten 0.12}}"
+inactive = "{{muted}}"
+inactive_shimmer = "{{muted | lighten 0.12}}"
+subtle = "{{surface}}"
+green = "{{green}}"
+red = "{{red}}"
+yellow = "{{yellow}}"
+yellow_shimmer = "{{yellow | lighten 0.12}}"
+orange = "{{orange}}"
+cyan = "{{cyan}}"
+cyan_shimmer = "{{cyan | lighten 0.12}}"
+purple = "{{purple}}"
+purple_shimmer = "{{purple | lighten 0.12}}"
+selection = "{{selection}}"
+msg_bg = "{{surface_low}}"
+msg_bg_hover = "{{surface}}"
+
+[claude.diff]
+add_bg = "{{green | mix background 0.82}}"
+rem_bg = "{{red | mix background 0.82}}"
+add_dim = "{{green | mix background 0.9}}"
+rem_dim = "{{red | mix background 0.9}}"
+add_word = "{{green}}"
+rem_word = "{{red}}"
+
+# crossterm 256-color codes, nearest match to the palette
+[lsd]
+user = {{foreground | ansi256}}
+group = {{purple | ansi256}}
+octal = {{purple | ansi256}}
+inactive = {{muted | ansi256}}
+accent = {{cyan | ansi256}}
+dir = {{blue | ansi256}}
+exec = {{orange | ansi256}}
+link = {{cyan | ansi256}}
+orphan = {{red | ansi256}}
+pipe = {{yellow | ansi256}}
+sock = {{green | ansi256}}
+blk = {{foreground | ansi256}}
+chr = {{purple | ansi256}}
+archive = {{yellow | ansi256}}
+image = {{purple | ansi256}}
+audio = {{green | ansi256}}
+video = {{orange | ansi256}}
+doc = {{foreground | ansi256}}
+code = {{green | ansi256}}
+config = {{red | ansi256}}
+
+[lsd.perm]
+read = {{green | ansi256}}
+write = {{yellow | ansi256}}
+exec = {{orange | ansi256}}
+exec_sticky = {{purple | ansi256}}
+acl = {{cyan | ansi256}}
+context = {{blue | ansi256}}
+
+[lsd.date]
+recent = {{green | ansi256}}
+day = {{cyan | ansi256}}
+old = {{muted | ansi256}}
+
+[lsd.size]
+small = {{foreground | ansi256}}
+medium = {{yellow | ansi256}}
+large = {{orange | ansi256}}
+
+[lsd.git]
+new = {{green | ansi256}}
+modified = {{yellow | ansi256}}
+deleted = {{red | ansi256}}
+
+[btop]
+bg = "{{background}}"
+fg = "{{foreground}}"
+highlight = "{{accent}}"
+selected_bg = "{{accent_container}}"
+inactive = "{{surface_high}}"
+cpu_box = "{{accent}}"
+mem_box = "{{green}}"
+net_box = "{{red}}"
+proc_box = "{{cyan}}"
+green = "{{green}}"
+red = "{{red}}"
+cyan = "{{cyan}}"
+purple = "{{purple}}"
+
+[nvim]
+bg = "{{background}}"
+fg = "{{foreground}}"
+cyan = "{{cyan}}"
+green = "{{green}}"
+red = "{{red}}"
+yellow = "{{yellow}}"
+purple = "{{purple}}"
+string = "{{yellow}}"
+comment = "{{muted}}"
+sel_bg = "{{selection}}"
+line_bg = "{{surface_low}}"
+
+[nvim.diff]
+add_bg = "{{green | mix background 0.82}}"
+rem_bg = "{{red | mix background 0.82}}"
+
+[nvim.status]
+normal = { fg = "{{on_accent}}", bg = "{{accent}}" }
+secondary = { fg = "{{foreground}}", bg = "{{surface_high}}" }
+middle = { fg = "{{muted}}", bg = "{{background}}" }
+insert = { bg = "{{green}}" }
+replace = { bg = "{{orange}}" }
+visual = { bg = "{{purple}}" }
+inactive = { fg = "{{muted}}", bg = "{{background}}" }
+
+[lightline]
+normal = { fg = "{{on_accent}}", bg = "{{accent}}" }
+secondary = { fg = "{{foreground}}", bg = "{{surface_high}}" }
+middle = { fg = "{{muted}}", bg = "{{background}}" }
+insert = { bg = "{{green}}" }
+replace = { bg = "{{orange}}" }
+visual = { bg = "{{purple}}" }
+inactive = { fg = "{{muted}}", bg = "{{background}}" }
+
+[quickshell]
+bg = "{{background}}"
+surface = "{{surface_high}}"
+fg = "{{foreground}}"
+muted = "{{muted}}"
+accent = "{{accent}}"
+on_accent = "{{on_accent}}"
+urgent = "{{red}}"
+good = "{{green}}"
+warn = "{{yellow}}"
+crit = "{{red}}"
+opacity = 0.90

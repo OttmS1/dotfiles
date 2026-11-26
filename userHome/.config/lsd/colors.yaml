@@ -1,38 +1,38 @@
-user: {{LSD_USER}}
-group: {{LSD_GROUP}}
+user: {{lsd.user}}
+group: {{lsd.group}}
 permission:
-  read: {{LSD_PERM_READ}}
-  write: {{LSD_PERM_WRITE}}
-  exec: {{LSD_PERM_EXEC}}
-  exec-sticky: {{LSD_PERM_EXEC_STICKY}}
-  no-access: {{LSD_INACTIVE}}
-  octal: {{LSD_OCTAL}}
-  acl: {{LSD_PERM_ACL}}
-  context: {{LSD_PERM_CONTEXT}}
+  read: {{lsd.perm.read}}
+  write: {{lsd.perm.write}}
+  exec: {{lsd.perm.exec}}
+  exec-sticky: {{lsd.perm.exec_sticky}}
+  no-access: {{lsd.inactive}}
+  octal: {{lsd.octal}}
+  acl: {{lsd.perm.acl}}
+  context: {{lsd.perm.context}}
 date:
-  hour-old: {{LSD_DATE_RECENT}}
-  day-old: {{LSD_DATE_DAY}}
-  older: {{LSD_DATE_OLD}}
+  hour-old: {{lsd.date.recent}}
+  day-old: {{lsd.date.day}}
+  older: {{lsd.date.old}}
 size:
-  none: {{LSD_INACTIVE}}
-  small: {{LSD_SIZE_SMALL}}
-  medium: {{LSD_SIZE_MEDIUM}}
-  large: {{LSD_SIZE_LARGE}}
+  none: {{lsd.inactive}}
+  small: {{lsd.size.small}}
+  medium: {{lsd.size.medium}}
+  large: {{lsd.size.large}}
 inode:
-  valid: {{LSD_ACCENT}}
-  invalid: {{LSD_INACTIVE}}
+  valid: {{lsd.accent}}
+  invalid: {{lsd.inactive}}
 links:
-  valid: {{LSD_ACCENT}}
-  invalid: {{LSD_INACTIVE}}
-tree-edge: {{LSD_INACTIVE}}
+  valid: {{lsd.accent}}
+  invalid: {{lsd.inactive}}
+tree-edge: {{lsd.inactive}}
 git-status:
-  default: {{LSD_INACTIVE}}
-  unmodified: {{LSD_INACTIVE}}
-  ignored: {{LSD_INACTIVE}}
-  new-in-index: {{LSD_GIT_NEW}}
-  new-in-workdir: {{LSD_GIT_NEW}}
-  typechange: {{LSD_GIT_MODIFIED}}
-  deleted: {{LSD_GIT_DELETED}}
-  renamed: {{LSD_GIT_NEW}}
-  modified: {{LSD_GIT_MODIFIED}}
-  conflicted: {{LSD_GIT_DELETED}}
+  default: {{lsd.inactive}}
+  unmodified: {{lsd.inactive}}
+  ignored: {{lsd.inactive}}
+  new-in-index: {{lsd.git.new}}
+  new-in-workdir: {{lsd.git.new}}
+  typechange: {{lsd.git.modified}}
+  deleted: {{lsd.git.deleted}}
+  renamed: {{lsd.git.new}}
+  modified: {{lsd.git.modified}}
+  conflicted: {{lsd.git.deleted}}

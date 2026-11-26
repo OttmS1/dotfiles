@@ -1,4 +1,26 @@
 active/
+active.new/
 .active_theme
 
 userHome/.vim/plugged
+firefox-autoconfig/
+
+# secrets / credentials
+userHome/.ssh/
+userHome/.gnupg/
+userHome/.netrc
+userHome/.git-credentials
+userHome/.config/gh/hosts.yml
+*.env
+*_history
+userHome/.claude/*
+!userHome/.claude/settings.json
+!userHome/.claude/themes/
+
+# browser profile data (keep only user.js + chrome/)
+userHome/.mozilla/firefox/*/*
+!userHome/.mozilla/firefox/*/user.js
+!userHome/.mozilla/firefox/*/chrome/
+userHome/.config/zen/*/*
+!userHome/.config/zen/*/user.js
+!userHome/.config/zen/*/chrome/

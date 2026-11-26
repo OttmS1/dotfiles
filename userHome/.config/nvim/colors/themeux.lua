@@ -6,17 +6,17 @@ vim.cmd("highlight clear")
   end
 
   local c = {
-    bg       = "{{ALACRITTY_BG}}",
-    fg       = "{{ALACRITTY_FG}}",
-    cyan     = "{{ACCENT_COLOR}}",
-    green    = "{{ALACRITTY_NORMAL_GREEN}}",
-    red      = "{{ALACRITTY_NORMAL_RED}}",
-    yellow   = "{{ALACRITTY_NORMAL_YELLOW}}",
-    purple   = "{{BTOP_PURPLE}}",
-    string   = "{{STRING_COLOR}}",
-    comment  = "{{LIGHTLINE_INACTIVE_FG}}",
-    sel_bg   = "{{FOCUS_BG_COLOR}}",
-    line_bg  = "{{LIGHTLINE_MIDDLE_BG}}",
+    bg       = "{{nvim.bg}}",
+    fg       = "{{nvim.fg}}",
+    cyan     = "{{nvim.cyan}}",
+    green    = "{{nvim.green}}",
+    red      = "{{nvim.red}}",
+    yellow   = "{{nvim.yellow}}",
+    purple   = "{{nvim.purple}}",
+    string   = "{{nvim.string}}",
+    comment  = "{{nvim.comment}}",
+    sel_bg   = "{{nvim.sel_bg}}",
+    line_bg  = "{{nvim.line_bg}}",
   }
 
   -- Editor
@@ -54,6 +54,6 @@ vim.cmd("highlight clear")
   h("DiagnosticHint",  { fg = c.comment })
 
   -- Diff
-  h("DiffAdd",    { bg = "{{CLAUDE_DIFF_ADD_BG}}" })
-  h("DiffDelete", { bg = "{{CLAUDE_DIFF_REM_BG}}" })
+  h("DiffAdd",    { bg = "{{nvim.diff.add_bg}}" })
+  h("DiffDelete", { bg = "{{nvim.diff.rem_bg}}" })
   h("DiffChange", { bg = c.sel_bg })

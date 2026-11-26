@@ -53,6 +53,7 @@ fi
 "$twm" &
 
 xset r rate 200 35 &
+redshifter 2700k
 
 connected_monitors=$(xrandr | grep -c " connected")
 if [ "$connected_monitors" -gt 1 ]; then

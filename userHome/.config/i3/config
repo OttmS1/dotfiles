@@ -3,8 +3,9 @@ set $mod Mod4
 font pango:Iosevka Nerd Font Bold 12
 
 exec --no-startup-id dex --autostart --environment i3
-exec_always --no-startup-id feh --bg-scale -p {{WALLPAPER}}
+exec_always --no-startup-id feh --bg-scale -p {{wallpaper}}
 exec_always --no-startup-id $HOME/gitclones/dotfiles/userHome/.config/polybar/launch.sh
+exec --no-startup-id picom
 
 set $TERMINAL alacritty
 bindsym $mod+Return exec --no-startup-id $TERMINAL
@@ -18,6 +19,7 @@ bindsym $mod+Shift+c reload
 bindsym $mod+Shift+r restart
 bindsym $mod+Shift+e exec i3-msg exit
 bindsym $mod+d exec rofi -show drun
+bindsym $mod+a exec tmux attach-ses
 
 
 bindsym $mod+h focus left
@@ -108,17 +110,17 @@ bindsym $mod+r mode "resize"
 bindsym $mod+n bar mode toggle
 
 
-set $bgcolor "{{I3_BG}}"
+set $bgcolor "{{i3.bg}}"
 
-set $in-bgcolor "{{I3_BG}}"
-set $text "{{I3_FG}}"
+set $in-bgcolor "{{i3.bg}}"
+set $text "{{i3.fg}}"
 
 set $U-BGCOLOR "#ff0000"
-set $indicator "{{I3_INDICATOR}}"
-set $in-text "{{I3_INACTIVE_FG}}"
+set $indicator "{{i3.indicator}}"
+set $in-text "{{i3.inactive_fg}}"
 
-set $focused-ws "{{I3_FOCUSED_WS}}"
-set $unfocused-ws "{{I3_BG}}"
+set $focused-ws "{{i3.focused_ws}}"
+set $unfocused-ws "{{i3.bg}}"
 
 #                       border        background  text     indicator
 client.focused          $focused-ws   $focused-ws $bgcolor $bgcolor

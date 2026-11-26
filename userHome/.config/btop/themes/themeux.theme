@@ -1,89 +1,89 @@
 # Main background, empty for terminal default
-theme[main_bg]="{{BTOP_BG}}"
+theme[main_bg]="{{btop.bg}}"
 
 # Main text color
-theme[main_fg]="{{BTOP_FG}}"
+theme[main_fg]="{{btop.fg}}"
 
 # Title color for boxes
-theme[title]="{{BTOP_FG}}"
+theme[title]="{{btop.fg}}"
 
 # Highlight color for keyboard shortcuts
-theme[hi_fg]="{{BTOP_HIGHLIGHT}}"
+theme[hi_fg]="{{btop.highlight}}"
 
 # Background color of selected item in processes box
-theme[selected_bg]="{{BTOP_SELECTED_BG}}"
+theme[selected_bg]="{{btop.selected_bg}}"
 
 # Foreground color of selected item in processes box
-theme[selected_fg]="{{BTOP_FG}}"
+theme[selected_fg]="{{btop.fg}}"
 
 # Color of inactive/disabled text
-theme[inactive_fg]="{{BTOP_INACTIVE}}"
+theme[inactive_fg]="{{btop.inactive}}"
 
 # Color of text appearing on top of graphs
-theme[graph_text]="{{BTOP_FG}}"
+theme[graph_text]="{{btop.fg}}"
 
 # Background color of the percentage meters
-theme[meter_bg]="{{BTOP_INACTIVE}}"
+theme[meter_bg]="{{btop.inactive}}"
 
 # Misc colors for processes box
-theme[proc_misc]="{{BTOP_PURPLE}}"
+theme[proc_misc]="{{btop.purple}}"
 
 # Cpu box outline color
-theme[cpu_box]="{{BTOP_CPU_BOX}}"
+theme[cpu_box]="{{btop.cpu_box}}"
 
 # Memory/disks box outline color
-theme[mem_box]="{{BTOP_MEM_BOX}}"
+theme[mem_box]="{{btop.mem_box}}"
 
 # Net up/down box outline color
-theme[net_box]="{{BTOP_NET_BOX}}"
+theme[net_box]="{{btop.net_box}}"
 
 # Processes box outline color
-theme[proc_box]="{{BTOP_PROC_BOX}}"
+theme[proc_box]="{{btop.proc_box}}"
 
 # Box divider line and small boxes line color
-theme[div_line]="{{BTOP_INACTIVE}}"
+theme[div_line]="{{btop.inactive}}"
 
 # Temperature graph colors
-theme[temp_start]="{{BTOP_GREEN}}"
-theme[temp_mid]="{{BTOP_PURPLE}}"
-theme[temp_end]="{{BTOP_RED}}"
+theme[temp_start]="{{btop.green}}"
+theme[temp_mid]="{{btop.purple}}"
+theme[temp_end]="{{btop.red}}"
 
 # CPU graph colors
-theme[cpu_start]="{{BTOP_PURPLE}}"
-theme[cpu_mid]="{{BTOP_CYAN}}"
-theme[cpu_end]="{{BTOP_GREEN}}"
+theme[cpu_start]="{{btop.purple}}"
+theme[cpu_mid]="{{btop.cyan}}"
+theme[cpu_end]="{{btop.green}}"
 
 # Mem/Disk free meter
-theme[free_start]="{{BTOP_CYAN}}"
-theme[free_mid]="{{BTOP_PURPLE}}"
-theme[free_end]="{{BTOP_HIGHLIGHT}}"
+theme[free_start]="{{btop.cyan}}"
+theme[free_mid]="{{btop.purple}}"
+theme[free_end]="{{btop.highlight}}"
 
 # Mem/Disk cached meter
-theme[cached_start]="{{BTOP_CYAN}}"
-theme[cached_mid]="{{BTOP_CYAN}}"
-theme[cached_end]="{{BTOP_CYAN}}"
+theme[cached_start]="{{btop.cyan}}"
+theme[cached_mid]="{{btop.cyan}}"
+theme[cached_end]="{{btop.cyan}}"
 
 # Mem/Disk available meter
-theme[available_start]="{{BTOP_GREEN}}"
-theme[available_mid]="{{BTOP_GREEN}}"
-theme[available_end]="{{BTOP_GREEN}}"
+theme[available_start]="{{btop.green}}"
+theme[available_mid]="{{btop.green}}"
+theme[available_end]="{{btop.green}}"
 
 # Mem/Disk used meter
-theme[used_start]="{{BTOP_RED}}"
-theme[used_mid]="{{BTOP_RED}}"
-theme[used_end]="{{BTOP_RED}}"
+theme[used_start]="{{btop.red}}"
+theme[used_mid]="{{btop.red}}"
+theme[used_end]="{{btop.red}}"
 
 # Download graph colors
-theme[download_start]="{{BTOP_PURPLE}}"
-theme[download_mid]="{{BTOP_CYAN}}"
-theme[download_end]="{{BTOP_GREEN}}"
+theme[download_start]="{{btop.purple}}"
+theme[download_mid]="{{btop.cyan}}"
+theme[download_end]="{{btop.green}}"
 
 # Upload graph colors
-theme[upload_start]="{{BTOP_RED}}"
-theme[upload_mid]="{{BTOP_PURPLE}}"
-theme[upload_end]="{{BTOP_HIGHLIGHT}}"
+theme[upload_start]="{{btop.red}}"
+theme[upload_mid]="{{btop.purple}}"
+theme[upload_end]="{{btop.highlight}}"
 
 # Process box color gradient for threads, mem and cpu usage
-theme[process_start]="{{BTOP_GREEN}}"
-theme[process_mid]="{{BTOP_CYAN}}"
-theme[process_end]="{{BTOP_PURPLE}}"
+theme[process_start]="{{btop.green}}"
+theme[process_mid]="{{btop.cyan}}"
+theme[process_end]="{{btop.purple}}"

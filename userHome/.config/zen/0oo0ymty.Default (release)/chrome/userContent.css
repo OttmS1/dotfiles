@@ -1,0 +1,72 @@
+/* Nebula */
+@import url("nebula/content.css");
+
+/* Add additional CSS below */
+
+/* Vimium: Vomnibar (o / O / b) and HUD (find bar). Both are extension pages
+ * loaded in iframes; matched by path because the moz-extension UUID changes
+ * whenever the extension is reinstalled. */
+@-moz-document regexp("moz-extension://[^/]+/pages/(vomnibar|hud)_page\\.html.*") {
+    :root {
+        color-scheme: dark !important;
+        --vimium-background-color: {{zen.bg}} !important;
+        --vimium-background-text-color: {{zen.fg}} !important;
+        --vimium-foreground-color: {{zen.surface_high}} !important;
+        --vimium-foreground-text-color: {{zen.fg}} !important;
+    }
+    html, body {
+        background: transparent !important;
+    }
+
+    #vomnibar {
+        background: {{zen.bg}} !important;
+        color: {{zen.fg}} !important;
+        border: 1px solid {{zen.border}} !important;
+        border-radius: 6px !important;
+    }
+    #vomnibar-search-area {
+        border-bottom: 1px solid {{zen.border}} !important;
+    }
+    #vomnibar input {
+        background: {{zen.surface_high}} !important;
+        color: {{zen.fg}} !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+    #vomnibar input::selection {
+        background: {{zen.accent}} !important;
+        color: {{zen.bg}} !important;
+    }
+    #vomnibar li {
+        color: {{zen.fg}} !important;
+        border-bottom: 1px solid {{zen.surface}} !important;
+    }
+    #vomnibar li.selected {
+        background: {{zen.surface}} !important;
+    }
+    #vomnibar li .title,
+    #vomnibar li em,
+    #vomnibar li .relevancy,
+    #vomnibar li .match,
+    #vomnibar li em .match,
+    #vomnibar li .title .match {
+        color: {{zen.fg}} !important;
+    }
+    #vomnibar li .source {
+        color: {{zen.fg}} !important;
+    }
+    #vomnibar li .url,
+    #vomnibar li .url .match {
+        color: {{zen.accent}} !important;
+    }
+
+    #hud-container {
+        background: {{zen.surface_high}} !important;
+        color: {{zen.fg}} !important;
+        border: 1px solid {{zen.border}} !important;
+    }
+    #hud, #search-area {
+        background: transparent !important;
+        color: {{zen.fg}} !important;
+    }
+}

@@ -8,10 +8,10 @@ configuration {
 }
 
 * {
-    bg:       {{POLYBAR_BG}};
-    fg:       {{POLYBAR_FG}};
-    accent:   {{POLYBAR_PRIMARY}};
-    subtle:   {{POLYBAR_ACCENT}};
+    bg:       {{polybar.bg}};
+    fg:       {{polybar.fg}};
+    accent:   {{polybar.primary}};
+    subtle:   {{polybar.accent}};
     inactive: #717197;
     urgent:   #ff6767;
 

@@ -24,3 +24,5 @@ userHome/.mozilla/firefox/*/*
 userHome/.config/zen/*/*
 !userHome/.config/zen/*/user.js
 !userHome/.config/zen/*/chrome/
+
+themes/walls/*

@@ -58,6 +58,7 @@ focused_ws = "#c0caf5"
 
 [hyprland]
 active_border = "rgba(c0caf5ff)"
+active_border_2 = "rgba(bb9af7ff)"
 inactive_border = "rgba(16161eff)"
 background = "rgb(16161e)"
 

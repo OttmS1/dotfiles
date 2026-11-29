@@ -2,7 +2,7 @@ hl.monitor({
     output   = "",
     mode     = "preferred",
     position = "auto",
-    scale    = "auto",
+    scale    = 1.5,
 })
 
 -- Set programs that you use
@@ -12,6 +12,10 @@ local menu = "rofi -show run"
 
 hl.on("hyprland.start", function () 
   hl.exec_cmd("hyprpaper")
+  -- The official Spotify app, started on a hidden special workspace. quickshell is its
+  -- everyday interface (SUPER + N, S); SUPER + N, SHIFT + S shows the app itself.
+  -- (spotify_player can't play audio: librespot's audio keys are refused, librespot #1649.)
+  hl.exec_cmd("spotify-launcher", { workspace = "special:spotify silent" })
   hl.exec_cmd("qs")
  end)
 
@@ -31,7 +35,7 @@ hl.config({
         border_size = 1,
 
         col = {
-            active_border   = { colors = {"{{hyprland.active_border}}"}, angle = 45},
+            active_border   = { colors = {"{{hyprland.active_border}}", "{{hyprland.active_border_2}}"}, angle = 45},
             inactive_border = "{{hyprland.inactive_border}}",
         },
         resize_on_border = false,
@@ -198,12 +202,14 @@ local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal))
 local closeWindowBind = hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 -- closeWindowBind:set_enabled(false)
-hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
+hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("zen-browser"))
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("hyprshot -m region -f screenshot.png -o ~/screenshots/"))
 
-hl.bind(mainMod .. " + F", hl.dsp.exec_cmd("yazi"))
+
+-- Toggle pseudotiling (window keeps its own size inside its dwindle tile)
+hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + h",  hl.dsp.focus({ direction = "left" }))
@@ -250,14 +256,27 @@ end)
 hl.bind(mainMod .. " + N", hl.dsp.submap("focus"))
 
 hl.define_submap("focus", function()
+    -- Toggle the space before leaving the submap, so the bar (shown while the submap
+    -- is active, see Focus.qml) never sees "no submap, no space" and slides out in between.
     local function space(key, name)
         hl.bind(key, hl.dsp.exec_cmd(
-            "hyprctl dispatch 'hl.dsp.submap(\"reset\")'; qs ipc call focus toggle " .. name))
+            "qs ipc call focus toggle " .. name .. "; hyprctl dispatch 'hl.dsp.submap(\"reset\")'"))
     end
 
     space("c", "clock")
     space("v", "volume")
     space("m", "sysmon")
+    space("s", "spotify")
+
+    -- SHIFT + S: show / hide the Spotify app itself (its hidden special workspace)
+    hl.bind("SHIFT + s", hl.dsp.exec_cmd(
+        "hyprctl dispatch 'hl.dsp.submap(\"reset\")'; hyprctl dispatch 'hl.dsp.workspace.toggle_special(\"spotify\")'"))
+
+    -- N (or SUPER + N, if SUPER is still held): pin / unpin the bar on screen
+    local pin = hl.dsp.exec_cmd(
+        "qs ipc call focus pin; hyprctl dispatch 'hl.dsp.submap(\"reset\")'")
+    hl.bind("n", pin)
+    hl.bind(mainMod .. " + N", pin)
 
     hl.bind("catchall", hl.dsp.submap("reset"))
 end)

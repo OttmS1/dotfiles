@@ -48,8 +48,15 @@ Singleton {
     readonly property int mixerBarWidth: 100
     readonly property int meterValueWidth: 64
 
+    // Spotify (SpotifyPanel.qml)
+    readonly property int spotifyArtSize: 3 * podHeight   // album art spans the three rows
+    readonly property int spotifyTextWidth: 200           // title / artist rows (longer text is cut with …)
+    readonly property int spotifyBarWidth: 80
+
     // System monitor (SysStats.qml)
     readonly property int sysInterval: 2000 // ms between polls
     readonly property real sysWarn: 0.5     // load at which a meter turns warn-colored
     readonly property real sysCrit: 0.8     // ... and crit-colored
+    readonly property real batWarn: 0.30    // battery at or below this turns warn-colored
+    readonly property real batCrit: 0.15    // ... and crit-colored
 }

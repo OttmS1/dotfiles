@@ -1,0 +1,21 @@
+# spotify_player config (https://github.com/aome510/spotify-player/blob/master/docs/config.md)
+#
+# Optional terminal UI for browsing the library and search: run `spotify_player`.
+# Playback happens in the official Spotify app (started hidden by hyprland.lua; the
+# quickshell bar controls it over MPRIS). spotify_player can't play audio itself:
+# Spotify refuses librespot's audio keys for newer accounts (librespot issue #1649),
+# so here it only acts as a remote for the official app over Spotify Connect.
+
+# Your own Spotify app, from https://developer.spotify.com/dashboard.
+# The app's "Redirect URI" must be exactly the same as login_redirect_uri below,
+# or the login page fails with "redirect_uri: Not matching configuration".
+# A client ID is a public identifier, not a secret, so it's fine in the dotfiles.
+client_id = "a0157e9b19cb4e82b6f38300918a2b78"
+login_redirect_uri = "http://127.0.0.1:8989/login"
+
+# Don't play audio here (see above); control the official app instead
+enable_streaming = "Never"
+# The official app already publishes MPRIS; don't add a second player
+enable_media_control = false
+# quickshell shows the current track, so no desktop notifications
+enable_notify = false

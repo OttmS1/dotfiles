@@ -2,11 +2,13 @@ import QtQuick
 
 // A tab on the bar. Closed, it's just an icon in the bar's icon column, flush
 // with the strip. Open, it widens over the windows to show its content beside
-// the icon (and grows upward if the content has several rows). The outline in
-// shell.qml wraps it with x³ flares and rounded corners.
+// the icon, and grows upward if the content has several rows. The icon and the
+// content stay vertically centered in the tab, so the bulge is always centered
+// on the icon (the icon glides up as a tall tab opens). The outline in shell.qml
+// wraps it with x³ flares and rounded corners.
 //
 // Set `y` from outside by its bottom edge (e.g. y: something - height) so it
-// grows upward and the icon stays put.
+// grows upward and the tabs below it stay put.
 Item {
     id: pod
 
@@ -32,10 +34,10 @@ Item {
     Behavior on width { NumberAnimation { duration: 200; easing.type: Easing.OutQuint } }
     Behavior on height { NumberAnimation { duration: 200; easing.type: Easing.OutQuint } }
 
-    // The icon sits on the bottom row, in the same column as the workspace circles
+    // The icon sits in the vertical middle, in the same column as the workspace circles
     Text {
         x: (Theme.barWidth - width) / 2
-        y: pod.height - Theme.podHeight + (Theme.podHeight - height) / 2
+        y: (pod.height - height) / 2
         text: pod.icon
         color: pod.iconColor
         font { family: Theme.font; pixelSize: Theme.podIconSize }
@@ -52,7 +54,7 @@ Item {
     Item {
         id: body
         x: Theme.barWidth
-        y: pod.height - height   // bottom-aligned with the icon
+        y: (pod.height - height) / 2   // centered on the icon, like the bulge
         width: childrenRect.width
         height: childrenRect.height
         opacity: pod.open ? 1 : 0

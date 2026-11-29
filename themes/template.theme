@@ -74,6 +74,7 @@ focused_ws = "{{accent}}"
 
 [hyprland]
 active_border = "rgba({{accent | strip}}ff)"
+active_border_2 = "rgba({{accent_alt | strip}}ff)"
 inactive_border = "rgba({{background | strip}}ff)"
 background = "rgb({{background | strip}})"
 

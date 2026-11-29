@@ -4,7 +4,7 @@ font pango:Iosevka Nerd Font Bold 12
 
 exec --no-startup-id dex --autostart --environment i3
 exec_always --no-startup-id feh --bg-scale -p {{wallpaper}}
-exec_always --no-startup-id $HOME/gitclones/dotfiles/userHome/.config/polybar/launch.sh
+exec_always --no-startup-id $HOME/.config/polybar/launch.sh
 exec --no-startup-id picom
 
 set $TERMINAL alacritty

@@ -84,7 +84,7 @@ export CUDA_HOME=/opt/cuda
 
 
 #unalias g
-source ~/.local/bin/bashmarks.sh
+[[ -f ~/.local/bin/bashmarks.sh ]] && source ~/.local/bin/bashmarks.sh
 #source ~/.local/bin/install_packages.sh
 source $ZSH/oh-my-zsh.sh
 source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh

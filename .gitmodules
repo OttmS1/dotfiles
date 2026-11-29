@@ -1,0 +1,3 @@
+[submodule "userHome/.config/grub-theme/space-isolation"]
+	path = userHome/.config/grub-theme/space-isolation
+	url = https://github.com/callmenoodles/space-isolation

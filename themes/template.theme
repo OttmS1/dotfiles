@@ -42,7 +42,7 @@ bg = "{{background}}"
 fg = "{{foreground}}"
 cursor = "{{accent}}"
 separator = "{{subtle}}"
-opacity = 0.90
+opacity = 0.50
 
 [alacritty.normal]
 red = "{{red}}"

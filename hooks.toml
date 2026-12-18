@@ -17,14 +17,6 @@
 # Hooks get $THEMEUX_THEME, $THEMEUX_DIR and $THEMEUX_CHANGED (matching changed
 # files, one per line).
 #
-# Not listed because they reload on their own: Hyprland (watches hyprland.lua),
-# alacritty (live_config_reload). Picked up next time they start: zsh, rofi, lsd,
-# btop, Claude Code. Zen live-reloads userChrome.css when the autoconfig loader
-# is installed (make zen-autoconfig).
-
-# Hyprland reloads its own config; hyprpaper only reads its config at startup, so
-# switch the wallpaper over IPC instead. Restarting hyprpaper would leave a moment
-# with no wallpaper, showing Hyprland's default background.
 [hooks.hyprpaper]
 files = [".config/hypr/hyprpaper.conf"]
 when = "pgrep -x Hyprland >/dev/null"
@@ -43,6 +35,7 @@ fi
 [hooks.tmux]
 files = [".config/tmux/*"]
 when = "tmux has-session 2>/dev/null"
+detach = true
 run = "tmux source-file ~/.config/tmux/tmux.conf"
 
 # Every running nvim listens on a socket; tell each one to reload the
@@ -50,6 +43,7 @@ run = "tmux source-file ~/.config/tmux/tmux.conf"
 [hooks.nvim]
 files = [".config/nvim/colors/*", ".config/nvim/lua/lualine/*"]
 when = "compgen -G \"${XDG_RUNTIME_DIR:-/run/user/$UID}/nvim.*.0\" >/dev/null"
+detach = true
 run = '''
 for sock in "${XDG_RUNTIME_DIR:-/run/user/$UID}"/nvim.*.0; do
     [[ -S "$sock" ]] || continue
@@ -60,6 +54,7 @@ done
 
 [hooks.zsh]
 files = [".zshrc"]
+detach = true
 run = "zsh-reload"
 
 # quickshell watches the files it loaded, but themeux swaps them in with a rename,

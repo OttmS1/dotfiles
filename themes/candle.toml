@@ -29,7 +29,7 @@ bg = "#100e05"
 fg = "#e8e2d0"
 cursor = "#efb2f2"
 separator = "#4b4732"
-opacity = 0.90
+opacity = 0.50
 
 [alacritty.normal]
 red = "#d8958d"

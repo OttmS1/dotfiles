@@ -19,13 +19,14 @@
 #
 [hooks.hyprpaper]
 files = [".config/hypr/hyprpaper.conf"]
-when = "pgrep -x Hyprland >/dev/null"
+# Not `pgrep -x Hyprland`: on NixOS the process runs as a wrapper with another name.
+when = '[ -n "$HYPRLAND_INSTANCE_SIGNATURE" ]'
 run = '''
 conf=~/.config/hypr/hyprpaper.conf
 path=$(sed -n 's/^[[:space:]]*path[[:space:]]*=[[:space:]]*//p' "$conf" | head -1)
 fit=$(sed -n 's/^[[:space:]]*fit_mode[[:space:]]*=[[:space:]]*//p' "$conf" | head -1)
 path=${path/#\~/$HOME}
-if pgrep -x hyprpaper >/dev/null; then
+if pgrep -x 'hyprpaper|\.hyprpaper-wrap' >/dev/null; then
     hyprctl hyprpaper wallpaper ",$path${fit:+,$fit}" >/dev/null
 else
     setsid -f hyprpaper >/dev/null 2>&1
@@ -61,6 +62,6 @@ run = "zsh-reload"
 # so it never sees the change. Restart it instead.
 [hooks.quickshell]
 files = [".config/quickshell/*"]
-when = "pgrep -x Hyprland >/dev/null"
+when = '[ -n "$HYPRLAND_INSTANCE_SIGNATURE" ]'
 detach = true
 run = "qs kill >/dev/null 2>&1; setsid -f qs -d >/dev/null 2>&1"

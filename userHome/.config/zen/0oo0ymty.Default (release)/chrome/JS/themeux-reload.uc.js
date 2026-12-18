@@ -1,6 +1,6 @@
 // Live-reload userChrome.css when it changes (e.g. after `themeux apply`).
 //
-// Run once per browser window by the autoconfig loader (firefox-autoconfig/config.js
+// Run once per browser window by the autoconfig loader (autoconfig/config.js
 // in the dotfiles repo). Firefox's own copy of userChrome.css is read at startup and
 // can't be removed, so this script loads its own copy of the file as a user sheet,
 // checks the file once a second, and swaps in the new version when it changes.

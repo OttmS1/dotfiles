@@ -1,8 +1,8 @@
 * {
-    bg:       {{polybar.bg}};
-    fg:       {{polybar.fg}};
-    accent:   {{polybar.primary}};
-    subtle:   {{polybar.accent}};
+    bg:       {{rofi.bg}};
+    fg:       {{rofi.fg}};
+    accent:   {{rofi.primary}};
+    subtle:   {{rofi.accent}};
     inactive: #717197;
     urgent:   #ff6767;
 

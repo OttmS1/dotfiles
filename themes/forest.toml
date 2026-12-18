@@ -39,45 +39,17 @@ yellow = "#eaea7b"
 [alacritty.bright]
 red = "#f09eb9"
 
-[polybar]
+[rofi]
 bg = "#080f16"
 fg = "#dde3ee"
 primary = "#9fcaff"
 accent = "#bac6ea"
-purple = "#977bea"
-cyan = "#7bd5ea"
-yellow = "#eaea7b"
-
-[polybar.underline]
-color = "#00000000"
-thickness = 0
-
-[i3]
-bg = "#080f16"
-fg = "#dde3ee"
-inactive_fg = "#8b919b"
-indicator = "#9fcaff"
-focused_ws = "#9fcaff"
 
 [hyprland]
 active_border = "rgba(9fcaffff)"
 active_border_2 = "rgba(bac6eaff)"
 inactive_border = "rgba(080f16ff)"
 background = "rgb(080f16)"
-
-[firefox]
-bg = "#080f16"
-fg = "#dde3ee"
-accent = "#9fcaff"
-border = "#414750"
-
-[firefox.tab]
-active_bg = "#242a33"
-inactive_bg = "#080f16"
-
-[firefox.urlbar]
-bg = "#2f353e"
-fg = "#dde3ee"
 
 [zen]
 bg = "#080f16"

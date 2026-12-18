@@ -52,45 +52,17 @@ yellow = "{{yellow}}"
 [alacritty.bright]
 red = "{{red | lighten 0.08}}"
 
-[polybar]
+[rofi]
 bg = "{{background}}"
 fg = "{{foreground}}"
 primary = "{{accent}}"
 accent = "{{accent_alt}}"
-purple = "{{purple}}"
-cyan = "{{cyan}}"
-yellow = "{{yellow}}"
-
-[polybar.underline]
-color = "#00000000"
-thickness = 0
-
-[i3]
-bg = "{{background}}"
-fg = "{{foreground}}"
-inactive_fg = "{{muted}}"
-indicator = "{{accent}}"
-focused_ws = "{{accent}}"
 
 [hyprland]
 active_border = "rgba({{accent | strip}}ff)"
 active_border_2 = "rgba({{accent_alt | strip}}ff)"
 inactive_border = "rgba({{background | strip}}ff)"
 background = "rgb({{background | strip}})"
-
-[firefox]
-bg = "{{background}}"
-fg = "{{foreground}}"
-accent = "{{accent}}"
-border = "{{subtle}}"
-
-[firefox.tab]
-active_bg = "{{surface_high}}"
-inactive_bg = "{{background}}"
-
-[firefox.urlbar]
-bg = "{{surface_highest}}"
-fg = "{{foreground}}"
 
 [zen]
 bg = "{{background}}"

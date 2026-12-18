@@ -1,6 +1,6 @@
 // themeux autoconfig loader. Firefox skips the first line of this file, so keep this comment here.
 //
-// Installed to /usr/lib/firefox/config.js (see `make firefox-autoconfig`).
+// Installed to /opt/zen-browser-bin/config.js (see `make zen-autoconfig`).
 // For every browser window, it runs each <profile>/chrome/JS/*.uc.js script with
 // that window as its global. Those scripts have full browser privileges, so only
 // put scripts there that you have read.

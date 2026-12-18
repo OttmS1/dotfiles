@@ -19,8 +19,8 @@
 #
 # Not listed because they reload on their own: Hyprland (watches hyprland.lua),
 # alacritty (live_config_reload). Picked up next time they start: zsh, rofi, lsd,
-# btop, firefox, Claude Code. Firefox and Zen live-reload userChrome.css when
-# the autoconfig loader is installed (make firefox-autoconfig / zen-autoconfig).
+# btop, Claude Code. Zen live-reloads userChrome.css when the autoconfig loader
+# is installed (make zen-autoconfig).
 
 # Hyprland reloads its own config; hyprpaper only reads its config at startup, so
 # switch the wallpaper over IPC instead. Restarting hyprpaper would leave a moment
@@ -39,12 +39,6 @@ else
     setsid -f hyprpaper >/dev/null 2>&1
 fi
 '''
-
-# restart (not reload) so exec_always re-runs: feh wallpaper + polybar launch.sh
-[hooks.i3]
-files = [".config/i3/*", ".config/polybar/*"]
-when = "pgrep -x i3 >/dev/null"
-run = "i3-msg -q restart"
 
 [hooks.tmux]
 files = [".config/tmux/*"]

@@ -31,9 +31,8 @@ Programs the bundled templates configure. Install the ones you use; templates fo
 programs you don't have are linked anyway and simply go unused:
 
 - **Wayland:** `hyprland`, `hyprpaper`, `quickshell`
-- **X11:** `i3`, `polybar`, `picom`, `feh`, `dex`, `maim`, `xorg-xinit`
 - **Terminal / shell:** `alacritty`, `tmux`, `zsh`, [oh-my-zsh](https://ohmyz.sh), `zsh-syntax-highlighting`, `lsd`, `fd`, `fzf`
-- **Apps:** `neovim` (lazy.nvim bootstraps itself on first start), `rofi`, `btop`, `spotify-player`, `firefox` / `zen-browser`
+- **Apps:** `neovim` (lazy.nvim bootstraps itself on first start), `rofi`, `btop`, `spotify-player`, `zen-browser`
 - **Font:** Iosevka Nerd Font (`ttf-iosevka-nerd`)
 
 On Arch, most of these are one `pacman -S`. `quickshell`, `zen-browser-bin` and
@@ -60,32 +59,28 @@ Things to know before the first `apply`:
 - **Existing files get replaced.** `apply` overwrites any existing file at a
   templated path (for example `~/.zshrc`) with a symlink. Back up anything you
   want to keep.
-- **Rename the browser profile folders.** `userHome/.mozilla/firefox/<profile>/`
-  and `userHome/.config/zen/<profile>/` use this machine's profile folder names.
-  Rename them to match yours (see `about:profiles`).
+- **Rename the browser profile folder.** `userHome/.config/zen/<profile>/` uses
+  this machine's profile folder name. Rename it to match yours (see `about:profiles`).
 - `~/.local/bin` must be on your `PATH`. The bundled `.zshrc` adds it.
 - If you cloned without `--recurse-submodules`, run `git submodule update --init`
   to get the grub theme.
 
 ### Browser live reload (optional)
 
-Firefox and Zen only pick up `userChrome.css` changes live once the autoconfig
-loader is installed. This needs root:
+Zen only picks up `userChrome.css` changes live once the autoconfig loader is
+installed. This needs root:
 
 ```sh
-make firefox-autoconfig     # FIREFOX_DIR defaults to /usr/lib/firefox
 make zen-autoconfig         # ZEN_DIR defaults to /opt/zen-browser-bin
 ```
 
 ## Layout
 
 ```
-main.sh          themeux itself (make install bakes in this repo's path)
-generate.py      wallpaper -> theme generator used by `generate-from`
-hooks.py/.toml   reload commands run after apply
 userHome/        templates, mirroring $HOME
 themes/          <name>.toml themes, template.theme, walls/ wallpapers
-active/          generated output (git-ignored; symlink targets)
-config           optional settings (STOW_TARGET)
+hooks.toml       reload commands run after apply
 themeux.ignore   userHome/ paths to skip
+autoconfig/      Zen loader for live userChrome.css reload (make zen-autoconfig)
+zsh-reload.sh    re-sources open zsh shells (make install)
 ```

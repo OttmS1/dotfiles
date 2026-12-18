@@ -18,7 +18,7 @@ alias encros="WEBKIT_DISABLE_DMABUF_RENDERER=1 ./Downloads/en-croissant_0.15.0_a
 alias e='exit'
 alias c='clear && lsd -l'
 alias vpy='./.venv/bin/python'
-alias editConf="nvim ~/gitclones/dotfiles/userHome"
+alias editConf="nvim ~/.config/themeux/userHome"
 
 # Re-source config when we receive SIGUSR1
 TRAPUSR1() {

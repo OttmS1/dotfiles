@@ -213,7 +213,7 @@ hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("zen-browser"))
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("hyprshot -m region -f screenshot.png -o ~/screenshots/"))
 
-hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("bash ~/gitclones/dotfiles/autoScript.sh"))
+hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("bash ~/.config/themeux/autoScript.sh"))
 
 
 -- Toggle pseudotiling (window keeps its own size inside its dwindle tile)

@@ -42,16 +42,17 @@ On Arch, most of these are one `pacman -S`. `quickshell`, `zen-browser-bin` and
 ## Setup
 
 ```sh
-git clone --recurse-submodules <this repo> ~/gitclones/dotfiles
-cd ~/gitclones/dotfiles
-make install            # installs themeux and zsh-reload into ~/.local/bin
+# install themeux first (git clone <themeux repo> && cd themeux && make install)
+git clone --recurse-submodules <this repo> ~/.config/themeux
+cd ~/.config/themeux
+make install            # installs zsh-reload into ~/.local/bin
 themeux list
 themeux apply tokyonight
 ```
 
 Things to know before the first `apply`:
 
-- **Keep the clone at `~/gitclones/dotfiles`.** The `wallpaper` paths in
+- **Keep the clone at `~/.config/themeux`.** The `wallpaper` paths in
   `themes/*.toml` use that location. If you clone it elsewhere, update them
   (or regenerate the theme with `themeux generate-from`).
 - **Install oh-my-zsh first.** `apply` creates `~/.oh-my-zsh/themes/`, and the

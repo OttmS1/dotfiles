@@ -1,5 +1,5 @@
 name = "tokyonight"
-wallpaper = "~/gitclones/dotfiles/themes/walls/tokyonight.png"
+wallpaper = "~/.config/themeux/themes/walls/tokyonight.png"
 
 [vim]
 colorscheme_plugin = "ghifarit53/tokyonight-vim"

@@ -1,20 +1,14 @@
 INSTALL_DIR := $(HOME)/.local/bin
-INSTALL_NAME := themeux
 
+# themeux itself is installed from its own repo; this only adds zsh-reload,
+# which the zsh hook in hooks.toml calls.
 install:
-	@command -v python3 >/dev/null && python3 -c 'import tomllib' 2>/dev/null \
-		|| { echo "themeux needs python3 >= 3.11 (for tomllib)" >&2; exit 1; }
 	mkdir -p $(INSTALL_DIR)
-	sed 's|__THEMEUX_DIR__|$(CURDIR)|g' main.sh > $(INSTALL_DIR)/$(INSTALL_NAME).tmp
-	chmod 755 $(INSTALL_DIR)/$(INSTALL_NAME).tmp
-	mv -f $(INSTALL_DIR)/$(INSTALL_NAME).tmp $(INSTALL_DIR)/$(INSTALL_NAME)
-	# zsh-reload is called by the zsh hook in hooks.toml
 	install -m755 zsh-reload.sh $(INSTALL_DIR)/zsh-reload.tmp
 	mv -f $(INSTALL_DIR)/zsh-reload.tmp $(INSTALL_DIR)/zsh-reload
-	@echo "Installed $(INSTALL_NAME) and zsh-reload to $(INSTALL_DIR)"
 
 uninstall:
-	rm -f $(INSTALL_DIR)/$(INSTALL_NAME) $(INSTALL_DIR)/zsh-reload
+	rm -f $(INSTALL_DIR)/zsh-reload
 
 FIREFOX_DIR ?= /usr/lib/firefox
 

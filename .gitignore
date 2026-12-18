@@ -1,7 +1,3 @@
-active/
-active.new/
-.active_theme
-
 userHome/.vim/plugged
 
 # secrets / credentials

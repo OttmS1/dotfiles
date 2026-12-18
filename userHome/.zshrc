@@ -13,6 +13,7 @@ COMPLETION_WAITING_DOTS="false"
 zstyle ':omz:plugins:*' aliases no
 
 alias startssh='eval "$(ssh-agent -s)"'
+alias encros="WEBKIT_DISABLE_DMABUF_RENDERER=1 ./Downloads/en-croissant_0.15.0_amd64.AppImage"
 
 alias e='exit'
 alias c='clear && lsd -l'

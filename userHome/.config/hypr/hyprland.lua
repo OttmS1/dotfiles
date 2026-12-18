@@ -4,6 +4,12 @@ hl.monitor({
     position = "auto",
     scale    = 1.5,
 })
+hl.monitor({
+    output   = "HDMI-A-1",
+    mode     = "preferred",
+    position = "auto",
+    scale    = 2.0,
+})
 
 -- Set programs that you use
 local terminal = "alacritty"
@@ -207,6 +213,8 @@ hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("zen-browser"))
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("hyprshot -m region -f screenshot.png -o ~/screenshots/"))
 
+hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("bash ~/gitclones/dotfiles/autoScript.sh"))
+
 
 -- Toggle pseudotiling (window keeps its own size inside its dwindle tile)
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
@@ -224,6 +232,18 @@ for i = 1, 10 do
     hl.bind(mainMod .. " + " .. key,             hl.dsp.focus({ workspace = i}))
     hl.bind(mainMod .. " + SHIFT + " .. key,     hl.dsp.window.move({ workspace = i }))
 end
+
+-- Send the current workspace to the other monitor with mainMod + SHIFT + P
+hl.bind(mainMod .. " + SHIFT + P", function()
+    local current = hl.get_active_monitor()
+    if not current then return end
+    for _, mon in ipairs(hl.get_monitors()) do
+        if mon.name ~= current.name then
+            hl.dispatch(hl.dsp.workspace.move({ monitor = mon.name }))
+            return
+        end
+    end
+end)
 
 -- Move the window in a direction (vim keys + arrows)
 for key, dir in pairs({ h = "l", j = "d", k = "u", l = "r",

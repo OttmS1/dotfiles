@@ -23,6 +23,10 @@ alias editConf="nvim ~/.config/themeux/userHome"
 # Re-source config when we receive SIGUSR1
 TRAPUSR1() {
   source ~/.zshrc
+  # On NixOS oh-my-zsh loads from /etc/zshrc, so re-sourcing ~/.zshrc doesn't
+  # reload the theme. Source it directly when it lives in $ZSH_CUSTOM (no-op on Arch).
+  [[ -n $ZSH_CUSTOM && -f $ZSH_CUSTOM/themes/$ZSH_THEME.zsh-theme ]] \
+    && source $ZSH_CUSTOM/themes/$ZSH_THEME.zsh-theme
   zle && zle reset-prompt   # redraw the prompt if we're sitting at one
 }
 

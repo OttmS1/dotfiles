@@ -4,11 +4,13 @@ My Hyprland setup, themed with [themeux](https://github.com/OttmS1/themeux). `us
 
 ## Setup
 
+Install themeux first, then:
+
 ```sh
 git clone --recurse-submodules <this repo> ~/.config/themeux
 cd ~/.config/themeux
-./arch_install.sh       # packages from pkgs/, yay, and themeux (cloned to ~/gitclones)
-make install            # zsh-reload, used by the zsh hook
+sudo pacman -S --needed $(grep -v cbonsai pkglist)   # cbonsai is in the AUR
+make install                                         # zsh-reload, used by the zsh hook
 themeux apply lotus-extra
 ```
 

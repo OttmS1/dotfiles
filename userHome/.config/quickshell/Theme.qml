@@ -53,6 +53,9 @@ Singleton {
     readonly property int spotifyTextWidth: 200           // title / artist rows (longer text is cut with …)
     readonly property int spotifyBarWidth: 80
 
+    // Bluetooth (BluetoothPanel.qml)
+    readonly property int bluetoothNameWidth: 160   // device names (longer ones are cut with …)
+
     // System monitor (SysStats.qml)
     readonly property int sysInterval: 2000 // ms between polls
     readonly property real sysWarn: 0.5     // load at which a meter turns warn-colored

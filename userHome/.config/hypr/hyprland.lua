@@ -287,6 +287,7 @@ hl.define_submap("focus", function()
     space("v", "volume")
     space("m", "sysmon")
     space("s", "spotify")
+    space("b", "bluetooth")
 
     -- SHIFT + S: show / hide the Spotify app itself (its hidden special workspace)
     hl.bind("SHIFT + s", hl.dsp.exec_cmd(

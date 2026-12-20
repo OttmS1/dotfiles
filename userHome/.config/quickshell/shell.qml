@@ -2,6 +2,7 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Hyprland
 import Quickshell.Wayland
+import Quickshell.Bluetooth
 import QtQuick
 import QtQuick.Shapes
 
@@ -16,6 +17,8 @@ import QtQuick.Shapes
 //   - clock (C): clock icon; open = full time and date
 //   - Spotify (S): Spotify icon, accent while playing; open = now playing + controls
 //     (SpotifyPanel.qml)
+//   - Bluetooth (B): Bluetooth icon, accent while a device is connected; open = remembered
+//     devices with keyboard controls (BluetoothPanel.qml)
 // Only the pods take mouse input. Colors come from Theme.qml (filled in by themeux).
 ShellRoot {
     // Keybind API: the focus keys (SUPER + N, then a letter) call in here. See Focus.qml.
@@ -60,11 +63,12 @@ ShellRoot {
                 Region { item: volumePod }
                 Region { item: clockPod }
                 Region { item: spotifyPod }
+                Region { item: bluetoothPod }
             }
 
-            // The mixer and the Spotify controls take the keyboard while open, on the focused monitor only
+            // The mixer, the Spotify controls and the Bluetooth list take the keyboard while open, on the focused monitor only
             readonly property bool focusedScreen: Hyprland.focusedMonitor?.name === modelData.name
-            WlrLayershell.keyboardFocus: (volumePod.open || spotifyPod.open) && focusedScreen
+            WlrLayershell.keyboardFocus: (volumePod.open || spotifyPod.open || bluetoothPod.open) && focusedScreen
                                          ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
 
             // Everything slides in from the left edge while the leader key (SUPER + N)
@@ -110,7 +114,7 @@ ShellRoot {
                         id: outline
                         // Pods the outline wraps, top to bottom. The workspaces have no bulge;
                         // tabs only bulge while open (closed, they sit flush with the strip).
-                        readonly property list<Item> pods: [spotifyPod, sysPod, volumePod, clockPod]
+                        readonly property list<Item> pods: [bluetoothPod, spotifyPod, sysPod, volumePod, clockPod]
                         readonly property real r: Theme.barReserve              // strip edge
                         readonly property real t: Theme.stripTaper
                         readonly property real f: Theme.podFlare
@@ -302,6 +306,22 @@ ShellRoot {
                     }
 
                     SpotifyPanel { id: spotifyPanel }
+                }
+
+                // Bluetooth: accent while a device is connected, muted when the adapter
+                // is off; SUPER + N, B lists remembered devices with keyboard controls
+                Pod {
+                    id: bluetoothPod
+                    readonly property bool powered: Bluetooth.defaultAdapter?.enabled ?? false
+                    readonly property bool anyConnected: Bluetooth.devices.values.some(d => d.connected)
+                    open: Focus.space === "bluetooth"
+                    icon: String.fromCodePoint(0xF293)   // nf-fa-bluetooth
+                    iconColor: open || anyConnected ? Theme.accent : powered ? Theme.fg : Theme.muted
+                    y: spotifyPod.y - Theme.podSpacing - height
+                    onIconClicked: Focus.toggle("bluetooth")
+                    onOpenChanged: if (open) bluetoothPanel.forceActiveFocus()
+
+                    BluetoothPanel { id: bluetoothPanel }
                 }
             }
         }

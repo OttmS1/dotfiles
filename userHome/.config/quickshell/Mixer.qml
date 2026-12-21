@@ -5,6 +5,7 @@ import QtQuick
 //   j / k     select the next / previous row
 //   h / l     volume down / up 5%   (H / L: 1%)
 //   m         mute / unmute
+//   t         Built-in Audio card: Pro Audio <-> Off
 //   esc q v   close
 //
 // To add a feature, add a MixerRow to `rows`.
@@ -32,6 +33,7 @@ Column {
         case Qt.Key_H: row.adjust(-step); break
         case Qt.Key_L: row.adjust(step); break
         case Qt.Key_M: row.toggleMute(); break
+        case Qt.Key_T: Audio.toggleBuiltinProfile(); break
         case Qt.Key_Escape:
         case Qt.Key_Q:
         case Qt.Key_V: Focus.close(); break
@@ -86,6 +88,35 @@ Column {
                 color: row.tint
                 font { family: Theme.font; pixelSize: Theme.podFontSize }
             }
+        }
+    }
+
+    // Built-in Audio card profile (t toggles Pro Audio / Off)
+    Row {
+        visible: Audio.builtinCard !== ""
+        height: visible ? Theme.podHeight : 0
+        spacing: 6
+
+        Text {
+            anchors.verticalCenter: parent.verticalCenter
+            width: Theme.mixerLabelWidth
+            text: "Built-in"
+            color: Theme.fg
+            font { family: Theme.font; pixelSize: Theme.podFontSize }
+        }
+
+        Text {
+            anchors.verticalCenter: parent.verticalCenter
+            text: Audio.builtinProfileText
+            color: Audio.builtinProfile === "off" ? Theme.muted : Theme.fg
+            font { family: Theme.font; pixelSize: Theme.podFontSize }
+        }
+
+        Text {
+            anchors.verticalCenter: parent.verticalCenter
+            text: "t"
+            color: Theme.muted
+            font { family: Theme.font; pixelSize: Theme.podFontSize }
         }
     }
 }

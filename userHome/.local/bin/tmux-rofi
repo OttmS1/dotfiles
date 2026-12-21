@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# tmux-rofi: pick a tmux session in rofi (fuzzy matching, like fzf) and open a
+# terminal attached to it. SUPER + T (hyprland.lua).
+#
+# Managed by themeux (~/.config/themeux/userHome/.local/bin/tmux-rofi). themeux
+# renders files without the executable bit, so run it through bash.
+
+set -u
+
+TERMINAL="${TERMINAL:-alacritty}"
+
+names=()
+rows=()
+while IFS=$'\t' read -r name windows attached; do
+    names+=("$name")
+    row="$name  ·  $windows window$([[ $windows == 1 ]] || echo s)"
+    (( attached )) && row+="  ·  attached"
+    rows+=("$row")
+done < <(tmux list-sessions -F $'#{session_name}\t#{session_windows}\t#{session_attached}' 2>/dev/null)
+
+# No sessions: the same menu, with the message as its only row (urgent: the theme's
+# red). rofi -e has its own layout, a bare line of text in a corner.
+if (( ${#names[@]} == 0 )); then
+    echo "No tmux sessions running" \
+        | rofi -dmenu -i -no-custom -p "Tmux~" -u 0 >/dev/null
+    exit 0
+fi
+
+# -format i: rofi prints the chosen row's index, so names with odd characters are safe
+i=$(printf '%s\n' "${rows[@]}" | rofi -dmenu -i -matching fuzzy -no-custom \
+        -p "Tmux~" -format i) || exit 0
+[[ "$i" =~ ^[0-9]+$ ]] || exit 0
+
+# "=name": exact match (tmux otherwise also matches a session whose name starts with it)
+setsid -f "$TERMINAL" -e tmux attach-session -t "=${names[i]}" >/dev/null 2>&1

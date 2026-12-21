@@ -53,6 +53,20 @@ for sock in "${XDG_RUNTIME_DIR:-/run/user/$UID}"/nvim.*.0; do
 done
 '''
 
+# btop re-reads its config and theme file on SIGUSR2
+[hooks.btop]
+files = [".config/btop/*", ".config/btop/themes/*"]
+when = "pgrep -x btop >/dev/null"
+detach = true
+run = "pkill -USR2 -x btop"
+
+# cava re-reads its config on SIGUSR1 (colors included)
+[hooks.cava]
+files = [".config/cava/config"]
+when = "pgrep -x cava >/dev/null"
+detach = true
+run = "pkill -USR1 -x cava"
+
 [hooks.zsh]
 files = [".zshrc"]
 detach = true
@@ -61,7 +75,23 @@ run = "zsh-reload"
 # quickshell watches the files it loaded, but themeux swaps them in with a rename,
 # so it never sees the change. Restart it instead.
 [hooks.quickshell]
-files = [".config/quickshell/*"]
+files = [".config/quickshell/*", ".config/quickshell/*/*"]
 when = '[ -n "$HYPRLAND_INSTANCE_SIGNATURE" ]'
 detach = true
-run = "qs kill >/dev/null 2>&1; setsid -f qs -d >/dev/null 2>&1"
+# Two qs instances run: the bar (`qs`) and the theme-change transition
+# (`qs -p ~/.config/quickshell/transition`). Restart the bar but leave the transition
+# alive, since it is the one running this apply and is drawing over the screen; it waits
+# for the new bar to call in before revealing the new theme. It is only killed when its
+# own file changed, and the new bar starts it again.
+# Kill by pid, not `qs kill`: that stops only one instance, and a leftover one hot-reloads
+# into "X is not a type" errors whenever a new QML file appears.
+run = '''
+for pid in $(pgrep -x qs); do
+    if tr '\0' ' ' < "/proc/$pid/cmdline" 2>/dev/null | grep -q 'quickshell/transition'; then
+        grep -q 'quickshell/transition/' <<<"$THEMEUX_CHANGED" || continue
+    fi
+    kill "$pid"
+done
+sleep 0.3
+setsid -f qs -d >/dev/null 2>&1
+'''

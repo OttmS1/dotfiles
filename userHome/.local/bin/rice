@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# rice: set the desktop up for a screenshot: three terminals, opened one after
+# another ($RICE_DELAY apart): btop, cbonsai, cava.
+#
+# Managed by themeux (~/.config/themeux/userHome/.local/bin/rice). themeux renders
+# files without the executable bit, so run it through bash: SUPER + SHIFT + R
+# (hyprland.lua) does, and the `rice` alias in .zshrc does too.
+
+set -u
+
+DELAY="${RICE_DELAY:-0.5}"
+TERMINAL="${TERMINAL:-alacritty}"
+
+step() { sleep "$DELAY"; }
+
+# A terminal running "$@", detached so it outlives this script
+term() { setsid -f "$TERMINAL" -e "$@" >/dev/null 2>&1; }
+
+# cbonsai draws for the size its window had when it started, and each terminal opened
+# after it re-tiles the windows; shrunk, its tree grows below the visible area. So run
+# it in a loop that restarts it whenever the window is resized (SIGWINCH), and stops
+# when cbonsai itself exits (q).
+# The </dev/tty: bash gives background jobs /dev/null as stdin otherwise.
+read -r -d '' BONSAI <<'SH'
+resized=0
+trap 'resized=1; kill "$pid" 2>/dev/null' WINCH
+while :; do
+    cbonsai -l -i </dev/tty &
+    pid=$!
+    while wait "$pid"; (( $? > 128 )) && kill -0 "$pid" 2>/dev/null; do :; done
+    (( resized )) || break
+    resized=0
+done
+SH
+
+term btop
+step
+term bash -c "$BONSAI"   # cbonsai -l -i: watch it grow, then start a new tree
+step
+term cava

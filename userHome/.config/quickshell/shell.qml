@@ -19,6 +19,11 @@ import QtQuick.Shapes
 //     (SpotifyPanel.qml)
 //   - Bluetooth (B): Bluetooth icon, accent while a device is connected; open = remembered
 //     devices with keyboard controls (BluetoothPanel.qml)
+//   - Wi-Fi (I): signal of the connected network; open = networks with keyboard
+//     controls (WifiPanel.qml, Wifi.qml)
+//   - themeux (W): a divot opens in the middle of the strip, which tapers down to a
+//     thin band there, like the strip's ends; then a rounded window slides out of it
+//     with themeux's themes by wallpaper (ThemePicker.qml)
 // Only the pods take mouse input. Colors come from Theme.qml (filled in by themeux).
 ShellRoot {
     // Keybind API: the focus keys (SUPER + N, then a letter) call in here. See Focus.qml.
@@ -33,6 +38,19 @@ ShellRoot {
         function pin(): void { Focus.pin() }
     }
 
+    // The theme-change transition runs as its own qs instance (transition/shell.qml) so it
+    // outlives the restart `themeux apply` does. Tell it this bar is up (it reveals the new
+    // theme then), or start it if it isn't running. PassThrough: draw at the monitor's real
+    // scale (1.5) rather than Qt's rounded 2, so the frozen screenshot stays pixel-exact.
+    Process {
+        running: true
+        command: ["sh", "-c", `
+            qs -p "$1" ipc call transition ready "$2" "$3" >/dev/null 2>&1 ||
+                QT_SCALE_FACTOR_ROUNDING_POLICY=PassThrough setsid -f qs -p "$1" -d >/dev/null 2>&1`,
+            "sh", `${Quickshell.env("HOME")}/.config/quickshell/transition`,
+            String(Theme.border1), String(Theme.border2)]
+    }
+
     SystemClock {
         id: clock
         precision: Focus.space === "clock" ? SystemClock.Seconds : SystemClock.Minutes
@@ -45,6 +63,14 @@ ShellRoot {
             id: panel
             required property var modelData
             screen: modelData
+
+            // The monitor's real scale (e.g. 1.5). Qt rounds it up to 2 for this surface and
+            // Hyprland scales the result down, so lines only stay crisp when placed and
+            // sized on whole screen pixels: snap() rounds logical px to those.
+            readonly property real pxScale: Hyprland.monitorFor(modelData)?.scale || 1   // 0 until Hyprland reports it
+            function snap(v: real): real {
+                return Math.round(v * pxScale) / pxScale
+            }
 
             anchors { top: true; bottom: true; left: true }
             // Wide enough for the widest open tab; the empty part is transparent
@@ -64,11 +90,13 @@ ShellRoot {
                 Region { item: clockPod }
                 Region { item: spotifyPod }
                 Region { item: bluetoothPod }
+                Region { item: wifiPod }
+                Region { item: themeuxWindow }
             }
 
-            // The mixer, the Spotify controls and the Bluetooth list take the keyboard while open, on the focused monitor only
+            // The mixer, the Spotify controls and the Bluetooth and Wi-Fi lists take the keyboard while open, on the focused monitor only
             readonly property bool focusedScreen: Hyprland.focusedMonitor?.name === modelData.name
-            WlrLayershell.keyboardFocus: (volumePod.open || spotifyPod.open || bluetoothPod.open) && focusedScreen
+            WlrLayershell.keyboardFocus: (volumePod.open || spotifyPod.open || bluetoothPod.open || wifiPod.open || themeuxSplit.open) && focusedScreen
                                          ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
 
             // Everything slides in from the left edge while the leader key (SUPER + N)
@@ -78,9 +106,11 @@ ShellRoot {
                 width: panel.width
                 height: panel.height
                 // Starts hidden; the animations below move it (not bindings, so the
-                // in and out animations can each have their own timing)
-                x: -panel.width
+                // in and out animations can each have their own timing). Set once, not
+                // bound: a binding to panel.width would re-run whenever the panel resizes
+                // and throw the bar off screen while it's showing.
                 opacity: 0
+                Component.onCompleted: x = -panel.width
 
                 // Slides in quickly; slides out slower and softer, fading as it goes
                 ParallelAnimation {
@@ -114,7 +144,7 @@ ShellRoot {
                         id: outline
                         // Pods the outline wraps, top to bottom. The workspaces have no bulge;
                         // tabs only bulge while open (closed, they sit flush with the strip).
-                        readonly property list<Item> pods: [bluetoothPod, spotifyPod, sysPod, volumePod, clockPod]
+                        readonly property list<Item> pods: [themeuxSplit, wifiPod, bluetoothPod, spotifyPod, sysPod, volumePod, clockPod]
                         readonly property real r: Theme.barReserve              // strip edge
                         readonly property real t: Theme.stripTaper
                         readonly property real f: Theme.podFlare
@@ -129,45 +159,88 @@ ShellRoot {
                             return `C ${a} ${y0 + len} ${b} ${y0} ${b} ${y0 + len}`
                         }
 
-                        PathSvg {
-                            path: {
-                                const p = outline
-                                const parts = [`M 0 0`, p.s(0, p.r, 0, p.t)]     // top taper
-                                for (const pod of p.pods) {
-                                    const x = pod.x + pod.width, top = pod.y, bot = pod.y + pod.height
-                                    const f = pod.flare ?? p.f                    // pods may set their own flare
-                                    const rad = pod.radius ?? 0
-                                    if (rad <= 0) {
-                                        parts.push(`L ${p.r} ${top - f}`,
-                                                   p.s(p.r, x, top - f, f),      // flare out
-                                                   `L ${x} ${bot}`,
-                                                   p.s(x, p.r, bot, f))          // flare back in
-                                        continue
+                        // The outline as an SVG path (also stroked, see the outline below)
+                        readonly property string svg: {
+                            const p = outline
+                            const parts = [`M 0 0`, p.s(0, p.r, 0, p.t)]     // top taper
+                            // Top to bottom (the divot sits in the middle, wherever the tabs are)
+                            for (const pod of [...p.pods].sort((a, b) => a.y - b.y)) {
+                                // The divot: the strip tapers in to a thin band above the gap and
+                                // back out below it, with the same curve as its top and bottom ends
+                                if (pod.divot) {
+                                    const top = pod.y, bot = pod.y + pod.height, t = pod.taper
+                                    const band = pod.inner
+                                    if (pod.p <= 0 && !pod.merged) continue
+                                    parts.push(`L ${p.r} ${top - t}`,
+                                               p.s(p.r, band, top - t, t))
+                                    // Closing, the strip's edge sweeps back over the window while it
+                                    // is still sliding in: wrap the window into the outline, with
+                                    // fillets at the joins that grow as the edge passes its clip line
+                                    if (pod.merged) {
+                                        const w = themeuxWindow
+                                        const wTop = w.y, wBot = w.y + w.height, xr = pod.windowRight
+                                        const room = Math.max(0, (xr - band) / 2)
+                                        const fy = Math.min(Theme.themeuxWindowGap, pod.over)   // fits in the gap above/below
+                                        const fx = Math.min(fy, room)
+                                        const rx = Math.min(Theme.themeuxWindowRadius, room)
+                                        const ry = Math.min(Theme.themeuxWindowRadius, (wBot - wTop) / 2)
+                                        const k = 0.45
+                                        parts.push(`L ${band} ${wTop - fy}`,
+                                                   `C ${band} ${wTop - fy * k} ${band + fx * k} ${wTop} ${band + fx} ${wTop}`,
+                                                   `L ${xr - rx} ${wTop}`,
+                                                   `A ${rx} ${ry} 0 0 1 ${xr} ${wTop + ry}`,
+                                                   `L ${xr} ${wBot - ry}`,
+                                                   `A ${rx} ${ry} 0 0 1 ${xr - rx} ${wBot}`,
+                                                   `L ${band + fx} ${wBot}`,
+                                                   `C ${band + fx * k} ${wBot} ${band} ${wBot + fy * k} ${band} ${wBot + fy}`)
                                     }
-                                    // Rounded pod: half an S-curve turns out of the strip into a
-                                    // flat top, then rounded corners on the far end. Everything is
-                                    // clamped by the pod's width, so it folds flat into the strip
-                                    // as the pod shrinks to nothing.
-                                    const room = Math.max(0, (x - p.r) / 2)
-                                    const fx = Math.min(f, room)
-                                    const rx = Math.min(rad, room), ry = Math.min(rad, (bot - top) / 2)
-                                    const k = 0.45   // control-point pull for the half S-curves
-                                    parts.push(`L ${p.r} ${top - f}`,
-                                               `C ${p.r} ${top - f * k} ${p.r + fx * k} ${top} ${p.r + fx} ${top}`,
-                                               `L ${x - rx} ${top}`,
-                                               `A ${rx} ${ry} 0 0 1 ${x} ${top + ry}`,
-                                               `L ${x} ${bot - ry}`,
-                                               `A ${rx} ${ry} 0 0 1 ${x - rx} ${bot}`,
-                                               `L ${p.r + fx} ${bot}`,
-                                               `C ${p.r + fx * k} ${bot} ${p.r} ${bot + f * k} ${p.r} ${bot + f}`)
+                                    parts.push(`L ${band} ${bot}`,
+                                               p.s(band, p.r, bot, t))
+                                    continue
                                 }
-                                parts.push(`L ${p.r} ${p.h - p.t}`,
-                                           p.s(p.r, 0, p.h - p.t, p.t),          // bottom taper
-                                           `Z`)
-                                return parts.join(" ")
+                                const x = pod.x + pod.width, top = pod.y, bot = pod.y + pod.height
+                                const f = pod.flare ?? p.f                    // pods may set their own flare
+                                const rad = pod.radius ?? 0
+                                if (rad <= 0) {
+                                    parts.push(`L ${p.r} ${top - f}`,
+                                               p.s(p.r, x, top - f, f),      // flare out
+                                               `L ${x} ${bot}`,
+                                               p.s(x, p.r, bot, f))          // flare back in
+                                    continue
+                                }
+                                // Rounded pod: half an S-curve turns out of the strip into a
+                                // flat top, then rounded corners on the far end. Everything is
+                                // clamped by the pod's width, so it folds flat into the strip
+                                // as the pod shrinks to nothing.
+                                const room = Math.max(0, (x - p.r) / 2)
+                                const fx = Math.min(f, room)
+                                const rx = Math.min(rad, room), ry = Math.min(rad, (bot - top) / 2)
+                                const k = 0.45   // control-point pull for the half S-curves
+                                parts.push(`L ${p.r} ${top - f}`,
+                                           `C ${p.r} ${top - f * k} ${p.r + fx * k} ${top} ${p.r + fx} ${top}`,
+                                           `L ${x - rx} ${top}`,
+                                           `A ${rx} ${ry} 0 0 1 ${x} ${top + ry}`,
+                                           `L ${x} ${bot - ry}`,
+                                           `A ${rx} ${ry} 0 0 1 ${x - rx} ${bot}`,
+                                           `L ${p.r + fx} ${bot}`,
+                                           `C ${p.r + fx * k} ${bot} ${p.r} ${bot + f * k} ${p.r} ${bot + f}`)
                             }
+                            parts.push(`L ${p.r} ${p.h - p.t}`,
+                                       p.s(p.r, 0, p.h - p.t, p.t),          // bottom taper
+                                       `Z`)
+                            return parts.join(" ")
                         }
+
+                        PathSvg { path: outline.svg }
                     }
+                }
+
+                // The bar's outline, in Hyprland's active border colors. Open at the
+                // left (no Z): that side is the screen edge.
+                GradientStroke {
+                    anchors.fill: parent
+                    pixelScale: panel.pxScale
+                    path: outline.svg.replace(/\s*Z\s*$/, "")
                 }
 
                 // ── Workspaces (top) ───────────────────────────────────────────
@@ -219,6 +292,100 @@ ShellRoot {
                     }
                 }
 
+                // ── themeux (SUPER + N, W) ──────────────────────────────────
+                // A divot in the middle of the strip, down to a thin band (Theme.themeuxBand).
+                // `p` runs 0..1: the divot keeps its full length and the strip's edge in it
+                // moves left to the band (and back right when closing), so at 0 the strip is whole. Only the outline draws it (see `divot` above).
+                Item {
+                    id: themeuxSplit
+                    readonly property bool open: Focus.space === "themeux"
+                    readonly property bool divot: true   // read by the outline
+                    // Opening: the divot opens (p), then the window slides out (slide).
+                    // Closing: the window slides back in, then the divot closes.
+                    property real p: open ? 1 : 0
+                    Behavior on p {
+                        SequentialAnimation {
+                            // Closing: starts as far before the slide ends as the slide started into it opening
+                            PauseAnimation {
+                                duration: themeuxSplit.open ? 0
+                                        : Math.max(0, Theme.themeuxSlideMs - (1 - Theme.themeuxSlideAt) * Theme.themeuxDivotMs)
+                            }
+                            NumberAnimation {
+                                duration: Theme.themeuxDivotMs
+                                easing.type: Easing.InOutQuint
+                            }
+                        }
+                    }
+                    property real slide: open ? 1 : 0
+                    Behavior on slide {
+                        SequentialAnimation {
+                            PauseAnimation { duration: themeuxSplit.open ? Theme.themeuxSlideAt * Theme.themeuxDivotMs : 0 }
+                            NumberAnimation {
+                                duration: Theme.themeuxSlideMs
+                                easing.type: themeuxSplit.open ? Easing.OutCubic : Easing.InCubic
+                            }
+                        }
+                    }
+
+                    readonly property real taper: Theme.stripTaper
+                    // x of the strip's edge inside the divot: the strip edge at 0, the band at 1
+                    readonly property real inner: Theme.barReserve * (1 - (1 - Theme.themeuxBand) * p)
+                    // Room for the window, reserved up front like the tabs' open widths
+                    // (the panel doesn't resize mid-animation)
+                    readonly property real openWidth: themeuxWindow.baseX + Theme.themeuxWindowWidth
+                    // Right edge of the visible window, and how far the strip's edge has passed
+                    // the window's clip line. Past it, while the window is still out, the
+                    // outline wraps the window (`merged`, see the divot above).
+                    readonly property real windowRight: themeuxWindow.baseX + Theme.themeuxWindowWidth * slide
+                    readonly property real over: inner - themeuxWindow.baseX
+                    readonly property bool merged: over > 0 && slide > 0 && windowRight > inner
+
+                    x: 0
+                    width: Theme.barReserve
+                    height: Theme.themeuxGap
+                    y: (panel.height - height) / 2
+                }
+
+                // The window in the divot: Theme.themeuxWindowGap clear of the band and of
+                // the strip's ends above and below. It slides out from behind a line just
+                // past the band (the clip), so it seems to come out of the gap.
+                Item {
+                    id: themeuxWindow
+                    // Placed on whole screen pixels (panel.snap), so its outline is even on every side
+                    readonly property real baseX: panel.snap(Theme.barReserve * Theme.themeuxBand + Theme.themeuxWindowGap)
+                    // The clip line follows the strip's edge once it passes, so the window's
+                    // contents never draw over the strip
+                    x: Math.max(baseX, panel.snap(themeuxSplit.inner))
+                    width: themeuxSplit.slide > 0 ? panel.snap(Theme.themeuxWindowWidth) : 0   // nothing to click while in
+                    height: panel.snap(Theme.themeuxGap - 2 * Theme.themeuxWindowGap)
+                    y: panel.snap((panel.height - height) / 2)
+                    clip: true
+
+                    Rectangle {
+                        width: panel.snap(Theme.themeuxWindowWidth)
+                        height: parent.height
+                        x: themeuxWindow.baseX - themeuxWindow.x - width * (1 - themeuxSplit.slide)
+                        radius: Theme.themeuxWindowRadius
+                        color: Theme.surface
+
+                        // Themes by wallpaper; takes the keyboard while open (ThemePicker.qml)
+                        ThemePicker {
+                            anchors { fill: parent; margins: Theme.themeuxPad }
+                            open: themeuxSplit.open
+                            screen: panel.modelData
+                        }
+
+                        // Outline, along the inside of its edge. Hidden while the bar's
+                        // outline wraps the window (themeuxSplit.merged).
+                        GradientStroke {
+                            visible: !themeuxSplit.merged
+                            anchors.fill: parent
+                            radius: Theme.themeuxWindowRadius
+                            pixelScale: panel.pxScale
+                        }
+                    }
+                }
+
                 // ── Tabs (bottom, stacked upward) ────────────────────────────
                 // Clock: an icon; SUPER + N, C shows the full time and date
                 Pod {
@@ -243,6 +410,7 @@ ShellRoot {
                     id: volumePod
                     open: Focus.space === "volume"
                     icon: Audio.icon
+                    iconSize: Theme.volumeIconSize
                     iconColor: open ? Theme.accent : Audio.muted ? Theme.muted : Theme.fg
                     y: clockPod.y - Theme.podSpacing - height
                     onIconClicked: Focus.toggle("volume")
@@ -305,7 +473,7 @@ ShellRoot {
                         if (open) spotifyPanel.forceActiveFocus()
                     }
 
-                    SpotifyPanel { id: spotifyPanel }
+                    SpotifyPanel { id: spotifyPanel; pxScale: panel.pxScale }
                 }
 
                 // Bluetooth: accent while a device is connected, muted when the adapter
@@ -322,6 +490,23 @@ ShellRoot {
                     onOpenChanged: if (open) bluetoothPanel.forceActiveFocus()
 
                     BluetoothPanel { id: bluetoothPanel }
+                }
+
+                // Wi-Fi (iwd): signal of the connected network, muted when disconnected
+                // or off; SUPER + N, I lists networks with keyboard controls
+                Pod {
+                    id: wifiPod
+                    open: Focus.space === "wifi"
+                    icon: Wifi.icon
+                    iconColor: open ? Theme.accent : Wifi.current ? Theme.fg : Theme.muted
+                    y: bluetoothPod.y - Theme.podSpacing - height
+                    onIconClicked: Focus.toggle("wifi")
+                    onOpenChanged: {
+                        Wifi.tracking = open
+                        if (open) wifiPanel.forceActiveFocus()
+                    }
+
+                    WifiPanel { id: wifiPanel; open: wifiPod.open }
                 }
             }
         }

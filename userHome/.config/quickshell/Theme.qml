@@ -21,6 +21,21 @@ Singleton {
     readonly property color crit:     "{{quickshell.crit}}"
     readonly property real  opacity:  {{quickshell.opacity}}
 
+    // Outlines (GradientStroke.qml): Hyprland's active window border, a 45° gradient
+    // between these two (from the [hyprland] table, as hyprland.lua uses them)
+    readonly property color border1: hyprColor("{{hyprland.active_border}}")
+    readonly property color border2: hyprColor("{{hyprland.active_border_2}}")
+    readonly property int outlineWidth: 1   // hyprland.lua's border_size
+
+    // Hyprland color syntax -> QML: rgba(rrggbbaa) / rgb(rrggbb) / 0xaarrggbb
+    function hyprColor(s: string): color {
+        const m = s.match(/^rgba?\(([0-9a-fA-F]{6})([0-9a-fA-F]{2})?\)$/)
+        if (m) return `#${m[2] ?? "ff"}${m[1]}`
+        const h = s.match(/^0x([0-9a-fA-F]{8})$/)
+        if (h) return `#${h[1]}`
+        return s
+    }
+
     readonly property string font: "Iosevka Nerd Font Mono"   // matches alacritty
     readonly property int fontSize: 7      // workspace numbers
     readonly property int wsSize: 13       // diameter of each workspace circle
@@ -35,6 +50,7 @@ Singleton {
     // Tabs (Pod.qml): clock, volume, ...
     readonly property int podFontSize: 10   // text in open tabs
     readonly property int podIconSize: 16   // tab icons
+    readonly property int volumeIconSize: 13   // the speaker glyphs (nf-md) draw larger than the others
     readonly property int podHeight: 16     // a closed tab / one row of an open tab
     readonly property int podFlare: 4       // x³ curves where an open tab leaves the strip
     readonly property int podRadius: 6      // corner radius of open tabs
@@ -49,12 +65,33 @@ Singleton {
     readonly property int meterValueWidth: 64
 
     // Spotify (SpotifyPanel.qml)
-    readonly property int spotifyArtSize: 3 * podHeight   // album art spans the three rows
+    readonly property int spotifyArtSize: 40             // album art, centred on the three rows (48 tall)
+    readonly property int spotifyArtRadius: 5
     readonly property int spotifyTextWidth: 200           // title / artist rows (longer text is cut with …)
     readonly property int spotifyBarWidth: 80
 
     // Bluetooth (BluetoothPanel.qml)
     readonly property int bluetoothNameWidth: 160   // device names (longer ones are cut with …)
+
+    // Wi-Fi (WifiPanel.qml)
+    readonly property int wifiRows: 8              // networks shown at once (the list scrolls)
+    readonly property int wifiNameWidth: 160       // network names (longer ones are cut with …)
+    readonly property int wifiPasswordWidth: 120
+
+    // themeux split (shell.qml): the divot in the middle of the strip
+    readonly property int themeuxGap: 160       // length of the divot, fully open
+    readonly property real themeuxBand: 0.25    // width of the strip left in the divot, as a fraction of barReserve
+    readonly property int themeuxWindowWidth: 320
+    readonly property int themeuxWindowGap: 5   // clearance between the window and the bar
+    readonly property int themeuxWindowRadius: 8
+    readonly property int themeuxPad: 8          // inside the window, around the theme grid
+    readonly property int themeuxCols: 3         // wallpapers per row
+    readonly property int themeuxThumbGap: 6     // between wallpapers
+    // Opening and closing take the same time: closing plays opening backwards
+    readonly property int themeuxDivotMs: 410    // the divot opening or closing
+    readonly property int themeuxSlideMs: 270    // the window sliding out or in
+    readonly property real themeuxSlideAt: 0.7   // the slide starts this far into the divot opening
+    readonly property int themeuxFadeMs: 240     // the wallpapers fading out while the window slides in
 
     // System monitor (SysStats.qml)
     readonly property int sysInterval: 2000 // ms between polls

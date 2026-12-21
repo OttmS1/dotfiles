@@ -2,6 +2,13 @@ hl.monitor({
     output   = "",
     mode     = "preferred",
     position = "auto",
+    scale    = 1.1,
+})
+
+hl.monitor({
+    output   = "eDP-1",
+    mode     = "preferred",
+    position = "auto",
     scale    = 1.5,
 })
 hl.monitor({
@@ -30,13 +37,24 @@ hl.on("hyprland.start", function ()
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
 
+-- ~/.local/bin (themeux, rice, tmux-rofi, ...) for everything Hyprland starts: rofi's
+-- launcher, quickshell and its theme transition. The login PATH doesn't have it; only
+-- .zshrc adds it, for shells. Checked first so config reloads don't add it again.
+do
+    local bin  = os.getenv("HOME") .. "/.local/bin"
+    local path = os.getenv("PATH") or "/usr/local/bin:/usr/bin"
+    if not (":" .. path .. ":"):find(":" .. bin .. ":", 1, true) then
+        hl.env("PATH", bin .. ":" .. path)
+    end
+end
+
 
 
 -- Refer to https://wiki.hypr.land/Configuring/Basics/Variables/
 hl.config({
     general = {
-        gaps_in  = 2,
-        gaps_out = 2,
+        gaps_in  = 4,
+        gaps_out = 4,
 
         border_size = 1,
 
@@ -64,10 +82,12 @@ hl.config({
             color        = 0xee1a1a1a,
         },
 
+        -- On only for layers that ask for it (the rofi rule below): every window
+        -- gets no_blur, so transparent windows look as they did with blur off
         blur = {
-            enabled   = false,
-            size      = 3,
-            passes    = 1,
+            enabled   = true,
+            size      = 4,
+            passes    = 2,
             vibrancy  = 0.1696,
         },
     },
@@ -218,6 +238,11 @@ hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("bash ~/.config/themeux/autoScript.sh
 
 -- Toggle pseudotiling (window keeps its own size inside its dwindle tile)
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
+-- Pick a tmux session in rofi and open a terminal attached to it (~/.local/bin/tmux-rofi)
+hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("bash \"$HOME/.local/bin/tmux-rofi\""))
+-- Set the desktop up for a screenshot (~/.local/bin/rice: btop, cbonsai and cava
+-- terminals). Through bash: themeux renders the script without the executable bit.
+hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd("bash \"$HOME/.local/bin/rice\""))
 
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + h",  hl.dsp.focus({ direction = "left" }))
@@ -288,6 +313,8 @@ hl.define_submap("focus", function()
     space("m", "sysmon")
     space("s", "spotify")
     space("b", "bluetooth")
+    space("i", "wifi")
+    space("w", "themeux")
 
     -- SHIFT + S: show / hide the Spotify app itself (its hidden special workspace)
     hl.bind("SHIFT + s", hl.dsp.exec_cmd(
@@ -348,6 +375,29 @@ hl.window_rule({
     },
 
     no_focus = true,
+})
+
+-- quickshell's theme-change transition (quickshell/transition/shell.qml): a frozen
+-- screenshot over everything. A fade in or out would show the screen changing under it.
+hl.layer_rule({
+    name  = "themeux-transition",
+    match = { namespace = "^themeux-transition$" },
+    no_anim = true,
+})
+
+-- Blur is enabled (decoration.blur) only for rofi: no window is blurred
+hl.window_rule({
+    name    = "no-blur",
+    match   = { class = ".*" },
+    no_blur = true,
+})
+
+-- rofi covers the screen with a transparent window and its menu in the middle
+-- (rofi/config.rasi): blur everything behind it
+hl.layer_rule({
+    name  = "rofi-blur",
+    match = { namespace = "^rofi$" },
+    blur  = true,
 })
 
 -- Layer rules also return a handle.

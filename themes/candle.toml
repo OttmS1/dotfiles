@@ -51,6 +51,12 @@ active_border_2 = "rgba(bacd9fff)"
 inactive_border = "rgba(100e05ff)"
 background = "rgb(100e05)"
 
+[cava]
+# The Hyprland border colors ([hyprland] active_border, active_border_2) as #rrggbb,
+# which cava needs (its bars use border; border_2 is for a gradient, see its config)
+border = "#efb2f2"
+border_2 = "#bacd9f"
+
 [zen]
 bg = "#100e05"
 fg = "#e8e2d0"

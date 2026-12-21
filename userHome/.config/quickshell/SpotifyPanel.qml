@@ -1,5 +1,6 @@
 import Quickshell.Services.Mpris
 import QtQuick
+import QtQuick.Effects
 
 // Content of the Spotify tab: album art, title, artist, progress. While the tab
 // is open it has the keyboard:
@@ -13,6 +14,9 @@ import QtQuick
 Row {
     id: panel
     spacing: 6
+
+    // The monitor's scale, so the art's outline lands on whole pixels (see GradientStroke)
+    property real pxScale: 1
 
     Keys.onPressed: event => {
         const shift = event.modifiers & Qt.ShiftModifier
@@ -43,21 +47,54 @@ Row {
         font { family: Theme.font; pixelSize: Theme.podFontSize }
     }
 
-    // Album art, as tall as the three text rows
-    Rectangle {
+    // Album art: rounded, with an outline like the bar's (GradientStroke), centred
+    // on the three text rows
+    Item {
         visible: Spotify.running
+        anchors.verticalCenter: parent.verticalCenter
         width: Theme.spotifyArtSize
         height: Theme.spotifyArtSize
-        radius: 3
-        color: Theme.bg
-        clip: true
+
+        // Shown where the art hasn't loaded (or there is none)
+        Rectangle {
+            anchors.fill: parent
+            radius: Theme.spotifyArtRadius
+            color: Theme.bg
+        }
 
         Image {
+            id: art
             anchors.fill: parent
+            visible: false
             source: Spotify.artUrl
             fillMode: Image.PreserveAspectCrop
             asynchronous: true
             sourceSize { width: Theme.spotifyArtSize * 2; height: Theme.spotifyArtSize * 2 }
+        }
+
+        // The art's shape: a rounded rectangle (clip alone only cuts square corners)
+        Rectangle {
+            id: artMask
+            anchors.fill: parent
+            visible: false
+            layer.enabled: true
+            radius: Theme.spotifyArtRadius
+            color: "white"
+        }
+
+        MultiEffect {
+            anchors.fill: parent
+            source: art
+            maskEnabled: true
+            maskSource: artMask
+            maskThresholdMin: 0.5
+            maskSpreadAtMin: 1
+        }
+
+        GradientStroke {
+            anchors.fill: parent
+            radius: Theme.spotifyArtRadius
+            pixelScale: panel.pxScale
         }
     }
 

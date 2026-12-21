@@ -64,6 +64,12 @@ active_border_2 = "rgba({{accent_alt | strip}}ff)"
 inactive_border = "rgba({{background | strip}}ff)"
 background = "rgb({{background | strip}})"
 
+[cava]
+# The Hyprland border colors ([hyprland] active_border, active_border_2) as #rrggbb,
+# which cava needs (its bars use border; border_2 is for a gradient, see its config)
+border = "{{accent}}"
+border_2 = "{{accent_alt}}"
+
 [zen]
 bg = "{{background}}"
 fg = "{{foreground}}"

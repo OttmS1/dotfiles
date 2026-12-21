@@ -1,5 +1,7 @@
 * {
     bg:       {{rofi.bg}};
+    bg-alpha: {{rofi.bg}}b3;   /* bg at ~70% (0xb3): only the window paints it */
+    radius:   10px;
     fg:       {{rofi.fg}};
     accent:   {{rofi.primary}};
     subtle:   {{rofi.accent}};
@@ -13,21 +15,34 @@
     padding:          0;
 }
 
+/* The window covers the whole screen, transparent, so Hyprland can blur everything
+   behind it (layer rule "rofi" in hyprland.lua). The menu is a box in its middle,
+   centred by spacers (dummy) above, below and on either side. */
 window {
-    background-color: @bg;
-    border:           1px solid;
-    border-color:     @accent;
-    border-radius:    0;
-    width:            480px;
-    anchor:           south east;
-    location:         south east;
-    x-offset:         -12px;
-    y-offset:         -12px;
+    fullscreen:       true;
+    background-color: transparent;
 }
 
 mainbox {
-    padding: 0;
-    spacing: 0;
+    orientation: vertical;
+    children:    [dummy, centre, dummy];
+}
+
+centre {
+    orientation: horizontal;
+    expand:      false;
+    children:    [dummy, menu, dummy];
+}
+
+menu {
+    orientation:      vertical;
+    expand:           false;
+    width:            480px;
+    background-color: @bg-alpha;
+    border:           1px solid;
+    border-color:     @accent;
+    border-radius:    @radius;
+    children:         [inputbar, listview];
 }
 
 inputbar {
@@ -43,15 +58,15 @@ prompt {
 }
 
 entry {
-    background-color:  @bg;
+    background-color:  transparent;
     text-color:        @fg;
     placeholder-color: @inactive;
-    placeholder:       "search...";
+    placeholder:       "";
     cursor:            text;
 }
 
 listview {
-    background-color: @bg;
+    background-color: transparent;
     lines:            8;
     columns:          1;
     spacing:          0;
@@ -60,14 +75,14 @@ listview {
 }
 
 element {
-    background-color: @bg;
+    background-color: transparent;
     text-color:       @fg;
     padding:          5px 10px;
     children:         [textbox-arrow, element-text];
 }
 
 element selected {
-    background-color: @bg;
+    background-color: transparent;
     text-color:       @fg;
 }
 
@@ -97,7 +112,8 @@ element-text {
 }
 
 tooltip {
-    background-color: @bg;
+    background-color: @bg-alpha;
+    border-radius:    @radius;
     border:           1px solid;
     border-color:     @accent;
     text-color:       @fg;

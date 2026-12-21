@@ -15,6 +15,7 @@ Item {
     property bool open: false
     property string icon: ""
     property color iconColor: open ? Theme.accent : Theme.fg
+    property int iconSize: Theme.podIconSize   // some glyph sets run larger than others
     // Content shown beside the icon while open; rows should be Theme.podHeight tall
     default property alias content: body.data
 
@@ -40,7 +41,7 @@ Item {
         y: (pod.height - height) / 2
         text: pod.icon
         color: pod.iconColor
-        font { family: Theme.font; pixelSize: Theme.podIconSize }
+        font { family: Theme.font; pixelSize: pod.iconSize }
 
         Behavior on color { ColorAnimation { duration: 150 } }
 

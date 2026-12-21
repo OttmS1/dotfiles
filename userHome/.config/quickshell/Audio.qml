@@ -2,9 +2,11 @@ pragma Singleton
 
 import Quickshell
 import Quickshell.Services.Pipewire
+import Quickshell.Io
 import QtQuick
 
-// Master volume: the default PipeWire output (the same one `wpctl ... @DEFAULT_AUDIO_SINK@` uses)
+// Master volume: the default PipeWire output (the same one `wpctl ... @DEFAULT_AUDIO_SINK@` uses).
+// Also the profile of the "Built-in Audio" card (as pulsemixer names it), through pactl.
 Singleton {
     id: root
 
@@ -39,4 +41,53 @@ Singleton {
 
     // Keeps the sink's volume/mute properties live
     PwObjectTracker { objects: [root.sink] }
+
+    // ── Built-in Audio card profile ───────────────────────────────────────
+    readonly property string builtinCardName: "Built-in Audio"   // device.description
+    property string builtinCard: ""          // e.g. alsa_card.pci-0000_00_1f.3 ("" if not found)
+    property string builtinProfile: ""       // active profile id, e.g. "pro-audio" / "off"
+    property string builtinProfileText: ""   // its description, e.g. "Pro Audio"
+
+    // Pro Audio -> Off; Off (or any other profile) -> Pro Audio
+    function toggleBuiltinProfile(): void {
+        if (!builtinCard || setProfile.running) return
+        setProfile.command = ["pactl", "set-card-profile", builtinCard,
+                              builtinProfile === "pro-audio" ? "off" : "pro-audio"]
+        setProfile.running = true
+    }
+
+    Process { id: setProfile; onExited: cards.running = true }
+
+    Process {
+        id: cards
+        running: true
+        command: ["pactl", "-f", "json", "list", "cards"]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                let list
+                try { list = JSON.parse(text) } catch (e) { return }
+                const card = list.find(c => c.properties?.["device.description"] === root.builtinCardName)
+                root.builtinCard = card?.name ?? ""
+                root.builtinProfile = card?.active_profile ?? ""
+                root.builtinProfileText = card?.profiles?.[root.builtinProfile]?.description ?? root.builtinProfile
+            }
+        }
+    }
+
+    // Re-read the cards whenever one changes (profile switched elsewhere, e.g. in pulsemixer)
+    Process {
+        id: subscribe
+        running: true
+        command: ["pactl", "subscribe"]
+        stdout: SplitParser {
+            onRead: line => { if (line.includes(" on card ") && !cards.running) cards.running = true }
+        }
+        // pipewire-pulse restarted: start listening again
+        onExited: restartSubscribe.start()
+    }
+    Timer {
+        id: restartSubscribe
+        interval: 2000
+        onTriggered: { subscribe.running = true; cards.running = true }
+    }
 }

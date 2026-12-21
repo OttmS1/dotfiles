@@ -19,6 +19,7 @@ alias e='exit'
 alias c='clear && lsd -l'
 alias vpy='./.venv/bin/python'
 alias editConf="nvim ~/.config/themeux/userHome"
+alias rice='bash ~/.local/bin/rice'   # themeux renders it without the executable bit
 
 # Re-source config when we receive SIGUSR1
 TRAPUSR1() {

@@ -1,18 +1,14 @@
+-- nvim-treesitter `main` branch: setup() only takes install_dir; parsers are
+-- installed with install() and highlighting is started per buffer in init.lua.
 return {
-    "nvim-treesitter/nvim-treesitter",
-    build = ":TSUpdate",
-    config = function()
-      local configs = require("nvim-treesitter.config")
-      configs.setup({
-        highlight = {
-          enable = true,
-        },
-        indent = { enable = true },
-        autotag = { enable = true },
-        ensure_installed = {
-          "lua", "python", "cpp"
-        },
-        auto_install = false,
-      })
-    end
+  "nvim-treesitter/nvim-treesitter",
+  branch = "main",
+  lazy = false,
+  build = ":TSUpdate",
+  config = function()
+    -- already-installed parsers are skipped
+    require("nvim-treesitter").install({
+      "lua", "python", "c", "cpp", "rust", "haskell", "dart",
+    })
+  end,
 }

@@ -21,46 +21,9 @@ vim.api.nvim_set_hl(0, "Normal", { bg = "None" })
 
 -- syntax highlighting
 vim.api.nvim_create_autocmd('FileType', {
-  pattern = { 'python', 'cpp', 'lua' },
-  callback = function() vim.treesitter.start() end,
+  pattern = { 'python', 'c', 'cpp', 'rust', 'haskell', 'dart', 'lua' },
+  -- pcall: don't error if a parser hasn't finished installing yet
+  callback = function() pcall(vim.treesitter.start) end,
 })
 
-vim.lsp.config('dart-lsp', {
-  cmd = { 'dart', 'language-server', '--client-id', 'neovim.dart-lsp', '--client-version', '1.2' },
-  filetypes = { 'dart' },
-});
-
-vim.lsp.config('py-lsp', {
-    cmd = { 'pylsp' },
-    filetypes = { 'python' },
-    settings = {
-      pylsp = {
-        plugins = {
-          -- disable pylsp's weaker built-ins now that ruff covers them
-          pyflakes    = { enabled = false },
-          pycodestyle = { enabled = false },
-          mccabe      = { enabled = false },
-
-          ruff = {
-            enabled = true,
-            lineLength = 88,
-          },
-
-          pylsp_mypy = {
-            enabled = true,
-            live_mode = true,   -- lint as you type
-            strict = false,     -- flip on once existing code is typed up
-          },
-        },
-      },
-    },
-  })
-
-vim.lsp.config('cpp-lsp', {
-  cmd = { 'clangd'},
-  filetypes = { 'cpp', 'hpp', 'h' },
-});
-
-vim.lsp.enable('dart-lsp');
-vim.lsp.enable('py-lsp');
-vim.lsp.enable('cpp-lsp');
+-- LSP servers are configured in lua/plugins/lsp.lua

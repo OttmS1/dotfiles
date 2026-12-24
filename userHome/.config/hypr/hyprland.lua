@@ -315,6 +315,7 @@ hl.define_submap("focus", function()
     space("b", "bluetooth")
     space("i", "wifi")
     space("w", "themeux")
+    space("t", "terminal")    -- temporary terminal in a divot of the bar (quickshell Term.qml)
 
     -- SHIFT + S: show / hide the Spotify app itself (its hidden special workspace)
     hl.bind("SHIFT + s", hl.dsp.exec_cmd(

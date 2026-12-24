@@ -88,6 +88,12 @@ Singleton {
     readonly property int themeuxCols: 3         // wallpapers per row
     readonly property int themeuxThumbGap: 6     // between wallpapers
     // Opening and closing take the same time: closing plays opening backwards
+    // Temporary terminal (shell.qml termSplit, Term.qml): its divot and window. The
+    // divot must stay clear of the tabs at the bottom of the strip (~370 max here).
+    readonly property int termGap: 360
+    readonly property int termWindowWidth: 620
+    readonly property real termOpacity: 0.9      // its background (other Alacritty windows keep the theme's)
+
     readonly property int themeuxDivotMs: 410    // the divot opening or closing
     readonly property int themeuxSlideMs: 270    // the window sliding out or in
     readonly property real themeuxSlideAt: 0.7   // the slide starts this far into the divot opening

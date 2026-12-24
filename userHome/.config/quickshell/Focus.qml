@@ -8,7 +8,7 @@ import QtQuick
 // SUPER + N, N pins the bar on screen (qs ipc call focus pin toggles it).
 //
 // Driven by the focus keys in hyprland.lua: SUPER + N enters the "focus"
-// submap, then a letter picks a space (C = clock, V = volume, M = system monitor, S = Spotify, B = Bluetooth, I = Wi-Fi, W = themeux). The IpcHandler in
+// submap, then a letter picks a space (C = clock, V = volume, M = system monitor, S = Spotify, B = Bluetooth, I = Wi-Fi, W = themeux, T = temporary terminal). The IpcHandler in
 // shell.qml exposes:
 //
 //   qs ipc call focus cycle          none -> spaces[0] -> ... -> last -> none
@@ -24,7 +24,7 @@ Singleton {
     id: root
 
     // Known spaces, in the order `cycle` steps through them
-    property list<string> spaces: ["clock", "volume", "sysmon", "spotify", "bluetooth", "wifi", "themeux"]
+    property list<string> spaces: ["clock", "volume", "sysmon", "spotify", "bluetooth", "wifi", "themeux", "terminal"]
 
     // The space being shown, or "" when none is
     property string space: ""

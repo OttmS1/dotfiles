@@ -144,7 +144,7 @@ ShellRoot {
                         id: outline
                         // Pods the outline wraps, top to bottom. The workspaces have no bulge;
                         // tabs only bulge while open (closed, they sit flush with the strip).
-                        readonly property list<Item> pods: [themeuxSplit, wifiPod, bluetoothPod, spotifyPod, sysPod, volumePod, clockPod]
+                        readonly property list<Item> pods: [themeuxSplit, termSplit, wifiPod, bluetoothPod, spotifyPod, sysPod, volumePod, clockPod]
                         readonly property real r: Theme.barReserve              // strip edge
                         readonly property real t: Theme.stripTaper
                         readonly property real f: Theme.podFlare
@@ -163,8 +163,24 @@ ShellRoot {
                         readonly property string svg: {
                             const p = outline
                             const parts = [`M 0 0`, p.s(0, p.r, 0, p.t)]     // top taper
+                            // Divots that are open or still closing. Two at once (switching
+                            // straight between themeux and the terminal) overlap in the middle:
+                            // draw them as one, spanning both, open as far as either.
+                            let list = p.pods.filter(pod => !pod.divot || pod.p > 0 || pod.merged)
+                            const divots = list.filter(pod => pod.divot)
+                            if (divots.length > 1) {
+                                const top = Math.min(...divots.map(d => d.y))
+                                const bot = Math.max(...divots.map(d => d.y + d.height))
+                                const m = divots.find(d => d.merged)
+                                list = list.filter(pod => !pod.divot).concat([{
+                                    divot: true, y: top, height: bot - top, taper: divots[0].taper,
+                                    inner: Math.min(...divots.map(d => d.inner)),
+                                    p: Math.max(...divots.map(d => d.p)),
+                                    merged: !!m, over: m ? m.over : 0, windowRight: m ? m.windowRight : 0,
+                                }])
+                            }
                             // Top to bottom (the divot sits in the middle, wherever the tabs are)
-                            for (const pod of [...p.pods].sort((a, b) => a.y - b.y)) {
+                            for (const pod of list.sort((a, b) => a.y - b.y)) {
                                 // The divot: the strip tapers in to a thin band above the gap and
                                 // back out below it, with the same curve as its top and bottom ends
                                 if (pod.divot) {
@@ -344,6 +360,58 @@ ShellRoot {
                     width: Theme.barReserve
                     height: Theme.themeuxGap
                     y: (panel.height - height) / 2
+                }
+
+                // ── Temporary terminal (SUPER + N, T) ─────────────────────────
+                // A taller divot like themeux's; a real Alacritty window (Term.qml) slides out
+                // of it, placed by Hyprland rules: Theme.themeuxWindowGap clear of the band
+                // and the strip's ends, like the themeux window. Closing kills the terminal.
+                // Only on the focused monitor, so only one terminal is launched.
+                Item {
+                    id: termSplit
+                    readonly property bool open: Focus.space === "terminal" && panel.focusedScreen
+                    readonly property bool divot: true   // read by the outline
+                    readonly property bool merged: false // the window is Hyprland's, not drawn here
+                    property real p: open ? 1 : 0
+                    Behavior on p {
+                        SequentialAnimation {
+                            // Closing: the window slides back in first (Hyprland's animation)
+                            PauseAnimation {
+                                duration: termSplit.open ? 0
+                                        : Math.max(0, Theme.themeuxSlideMs - (1 - Theme.themeuxSlideAt) * Theme.themeuxDivotMs)
+                            }
+                            NumberAnimation {
+                                duration: Theme.themeuxDivotMs
+                                easing.type: Easing.InOutQuint
+                            }
+                        }
+                    }
+                    readonly property real taper: Theme.stripTaper
+                    readonly property real inner: Theme.barReserve * (1 - (1 - Theme.themeuxBand) * p)
+                    readonly property real openWidth: Theme.barReserve   // nothing of the bar's sticks out
+
+                    x: 0
+                    width: Theme.barReserve
+                    height: Theme.termGap
+                    y: (panel.height - height) / 2
+
+                    // Opening: launch the window as far into the divot opening as the themeux
+                    // window starts sliding. Closing: kill it straight away.
+                    onOpenChanged: {
+                        if (open) spawnDelay.restart()
+                        else { spawnDelay.stop(); Term.close() }
+                    }
+                    Timer {
+                        id: spawnDelay
+                        interval: Theme.themeuxSlideAt * Theme.themeuxDivotMs
+                        onTriggered: Term.spawn(
+                            panel.snap(Theme.barReserve * Theme.themeuxBand + Theme.themeuxWindowGap),
+                            panel.snap(termSplit.y + Theme.themeuxWindowGap),
+                            Theme.termWindowWidth,
+                            Theme.termGap - 2 * Theme.themeuxWindowGap,
+                            Theme.themeuxWindowRadius,
+                            Theme.outlineWidth)
+                    }
                 }
 
                 // The window in the divot: Theme.themeuxWindowGap clear of the band and of
